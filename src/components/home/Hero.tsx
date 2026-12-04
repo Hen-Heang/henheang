@@ -80,12 +80,20 @@ export function Hero({
                             {positioning.description}
                         </p>
 
-                        <p className="mt-3 text-sm text-fg-muted">
-                            <span className="sr-only">
-                                Core backend technologies:{" "}
-                            </span>
-                            {positioning.coreStack.join(", ")}
-                        </p>
+                        {/* A labelled list for assistive tech, set as a plain
+                            comma-separated line. */}
+                        <ul
+                            aria-label="Core backend technologies"
+                            className="mt-3 flex flex-wrap text-sm text-fg-muted"
+                        >
+                            {positioning.coreStack.map((tech, i) => (
+                                <li key={tech} className="whitespace-pre">
+                                    {tech}
+                                    {i < positioning.coreStack.length - 1 &&
+                                        ", "}
+                                </li>
+                            ))}
+                        </ul>
 
                         {/* Phones: the long supporting paragraph moves below the
                             actions and stats so the primary button is in the
