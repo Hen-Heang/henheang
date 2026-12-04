@@ -144,18 +144,14 @@ const config: Config = {
 					from: { transform: "translateX(0)" },
 					to: { transform: "translateX(-50%)" },
 				},
-				// Request-path diagram: the rail fills top to bottom once on
-				// load and each hop's node lights as the fill reaches it. The
-				// element's resting styles are the lit end state, so with
-				// `motion-reduce:animate-none` it simply renders finished.
-				"rail-fill": {
-					from: { transform: "scaleY(0)" },
-					to: { transform: "scaleY(1)" },
-				},
-				"node-on": {
-					from: { borderColor: "hsl(var(--border-strong))", color: "hsl(var(--fg-muted))", boxShadow: "0 0 0 0 hsl(var(--brand) / 0)" },
-					"60%": { boxShadow: "0 0 0 6px hsl(var(--brand) / 0.18)" },
-					to: { borderColor: "hsl(var(--brand))", color: "hsl(var(--brand))", boxShadow: "0 0 0 0 hsl(var(--brand) / 0)" },
+				// Request-path diagram: the request lights each nested frame in
+				// turn (per-frame animationDelay), flaring and then settling at
+				// the resting border. The last keyframe equals the resting
+				// styles, so with `motion-reduce:animate-none` it renders lit.
+				"frame-on": {
+					from: { borderColor: "hsl(var(--border))", boxShadow: "0 0 0 0 hsl(var(--brand) / 0)" },
+					"45%": { borderColor: "hsl(var(--brand))", boxShadow: "0 0 0 4px hsl(var(--brand) / 0.16)" },
+					to: { borderColor: "hsl(var(--brand) / 0.35)", boxShadow: "0 0 0 0 hsl(var(--brand) / 0)" },
 				},
 			},
 			animation: {
@@ -163,8 +159,7 @@ const config: Config = {
 				"accordion-up": "accordion-up 0.2s ease-out",
 				drift: "drift 240s linear infinite",
 				"drift-slow": "drift 360s linear infinite",
-				"rail-fill": "rail-fill 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both",
-				"node-on": "node-on 0.6s ease-out both",
+				"frame-on": "frame-on 0.7s ease-out both",
 			},
 		},
 	},
