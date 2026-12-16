@@ -1,3 +1,27 @@
+// next.config.js is CommonJS, so the shared docs address is loaded with require.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const labDocs = require('./data/lab-docs.json');
+
+// The Engineering Lab moved to its own docs site. Each old /lab address goes to the matching
+// page there, so links from search results, the AI assistant and other sites keep working.
+// Temporary (307) for now; make them permanent once the docs site's address is final.
+const LAB = labDocs.url;
+const labRedirects = [
+    { source: '/lab', destination: LAB },
+    { source: '/lab/backend', destination: `${LAB}/lab/backend/roadmap` },
+    { source: '/lab/backend/:slug', destination: `${LAB}/lab/backend/:slug` },
+    { source: '/lab/devops', destination: `${LAB}/lab/devops/roadmap` },
+    { source: '/lab/devops/topics/:slug', destination: `${LAB}/lab/devops/topics/:slug` },
+    { source: '/lab/devops/labs', destination: `${LAB}/lab/devops/roadmap` },
+    { source: '/lab/devops/labs/:slug', destination: `${LAB}/lab/devops/labs/:slug` },
+    { source: '/lab/devops/commands', destination: `${LAB}/lab/devops/commands` },
+    { source: '/lab/devops/infrastructure', destination: `${LAB}/lab/devops/infrastructure` },
+    { source: '/lab/ax-engineering', destination: `${LAB}/lab/ax-engineering/roadmap` },
+    { source: '/lab/handbook', destination: `${LAB}/lab/handbook/01-foundations` },
+    // Hubs with no single counterpart (library, progress, systems, ...) open the docs home.
+    { source: '/lab/:path*', destination: LAB },
+].map((r) => ({ ...r, permanent: false }));
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     images: {
@@ -20,6 +44,7 @@ const nextConfig = {
     async redirects() {
         // Old title-derived project URLs → new short slugs
         return [
+            ...labRedirects,
             // KoriAI was rebranded to Hengo
             { source: '/projects/koriai---intelligent-korean-language-ecosystem', destination: '/projects/hengo', permanent: true },
             { source: '/projects/koriai', destination: '/projects/hengo', permanent: true },

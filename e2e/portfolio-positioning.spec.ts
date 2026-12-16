@@ -47,7 +47,6 @@ test.describe("portfolio-wide positioning", () => {
             "/about",
             "/resume",
             "/journey",
-            "/lab/ax-engineering",
             "/ai-engineering",
         ]) {
             await page.goto(route)

@@ -90,12 +90,8 @@ export default async function ArticlePage({
 
             <div className="px-4 md:px-8 py-10 max-w-6xl mx-auto">
                 <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-xs text-fg-muted">
-                    <Link href="/lab" className="hover:text-fg transition-colors">
-                        Engineering Lab
-                    </Link>
-                    <span>/</span>
                     <Link href="/ai-engineering" className="hover:text-fg transition-colors">
-                        AI Engineering
+                        AI Library
                     </Link>
                     <span>/</span>
                     {category && (

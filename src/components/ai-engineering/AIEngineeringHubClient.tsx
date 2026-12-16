@@ -9,8 +9,9 @@ import type { AICategory, Article } from "@/src/lib/types/ai-engineering"
 import { ArticleCard } from "@/src/components/ai-engineering/ArticleCard"
 import { CategoryCard } from "@/src/components/ai-engineering/CategoryCard"
 import { Tag } from "@/src/components/ai-engineering/Tag"
-import { LabNav } from "@/src/components/lab/ui/LabNav"
-import { LabPathHeader } from "@/src/components/lab/ui/LabPathHeader"
+import { LibraryNav } from "@/src/components/ai-engineering/LibraryNav"
+import { LibraryPageHeader } from "@/src/components/ai-engineering/LibraryPageHeader"
+import labDocs from "@/data/lab-docs.json"
 
 export function AIEngineeringHubClient({
     articles,
@@ -75,8 +76,8 @@ export function AIEngineeringHubClient({
 
     return (
         <div className="px-4 md:px-8 py-10 max-w-6xl mx-auto">
-            <LabNav active="ai" />
-            <LabPathHeader
+            <LibraryNav active="library" />
+            <LibraryPageHeader
                 label="AI Engineering Library"
                 title="Articles, prompts, and snippets for AI-assisted development."
                 description="A reference library for AI-assisted software development and selected AI product-integration notes. The separate AX Engineering path organizes the agent-harness concepts I am learning and practicing."
@@ -86,7 +87,7 @@ export function AIEngineeringHubClient({
             {/* Quick links */}
             <div className="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <Link
-                    href="/lab/ax-engineering"
+                    href={`${labDocs.url}/lab/ax-engineering/roadmap`}
                     className="group flex items-center justify-between rounded-2xl border border-warning/30 bg-warning/5 px-5 py-4 hover:border-warning/60 transition-colors"
                 >
                     <div className="flex items-center gap-3">
@@ -122,7 +123,7 @@ export function AIEngineeringHubClient({
                     </div>
                 </Link>
                 <Link
-                    href="/lab/devops"
+                    href={`${labDocs.url}/lab/devops/roadmap`}
                     className="group flex items-center justify-between rounded-2xl border border-border bg-surface px-5 py-4 hover:border-border-strong transition-colors"
                 >
                     <div className="flex items-center gap-3">
@@ -199,7 +200,7 @@ export function AIEngineeringHubClient({
                         Handbook cover the same ground in structured form.
                     </p>
                     <Link
-                        href="/lab/handbook"
+                        href={`${labDocs.url}/lab/handbook/01-foundations`}
                         className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
                     >
                         Open the Agent Handbook <ArrowRight size={13} aria-hidden />
@@ -281,13 +282,13 @@ export function AIEngineeringHubClient({
             </section>
             )}
 
-            {/* Back to the unified hub */}
+            {/* The study notes and learning paths live on the Engineering Lab docs site. */}
             <Link
-                href="/lab"
+                href={labDocs.url}
                 className="group mt-14 flex items-center justify-between rounded-2xl border border-border bg-surface px-5 py-4 hover:border-border-strong transition-colors"
             >
                 <span className="text-sm font-medium text-fg-secondary group-hover:text-fg">
-                    Search across AI Engineering and DevOps Basics together in Engineering Lab
+                    Read the study notes, DevOps, AX and handbook paths in the Engineering Lab
                 </span>
                 <ArrowRight size={13} className="text-border-strong group-hover:text-brand group-hover:translate-x-1 transition-all shrink-0 ml-3" />
             </Link>
