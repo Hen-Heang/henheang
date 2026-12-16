@@ -1,4 +1,5 @@
 import Link from "next/link"
+import labDocs from "@/data/lab-docs.json"
 import {
     Bot,
     Braces,
@@ -177,7 +178,7 @@ export function CapabilityColumns({
                             ))}
                         </dl>
                         <Link
-                            href="/lab/ax-engineering"
+                            href={`${labDocs.url}/lab/ax-engineering/roadmap`}
                             className="mt-3 inline-flex text-sm font-medium text-brand underline-offset-4 hover:underline"
                         >
                             Explore the learning path →

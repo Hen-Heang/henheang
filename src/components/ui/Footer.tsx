@@ -7,8 +7,10 @@ import {
     Mail,
     MessageCircle,
     Route,
+    Sparkles,
     UserRound,
 } from "lucide-react"
+import labDocs from "@/data/lab-docs.json"
 import { usePersonalInfo } from "@/src/providers/site-content-provider"
 import Link from "next/link"
 import Image from "next/image"
@@ -23,7 +25,8 @@ import {
 
 const navLinks = [
     { name: "Work", href: "/projects", icon: BriefcaseBusiness },
-    { name: "Lab", href: "/lab", icon: FlaskConical },
+    { name: "Lab", href: labDocs.url, icon: FlaskConical },
+    { name: "AI Library", href: "/ai-engineering", icon: Sparkles },
     { name: "Journey", href: "/journey", icon: Route },
     { name: "About", href: "/about", icon: UserRound },
     { name: "Resume", href: "/resume", icon: FileText },

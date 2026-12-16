@@ -19,6 +19,7 @@ import {
 import { ThemeToggle } from "@/src/components/system/ThemeToggle"
 import { MobileMenu } from "@/src/components/layout/MobileMenu"
 import { MobileTabBar } from "@/src/components/layout/MobileTabBar"
+import labDocs from "@/data/lab-docs.json"
 
 const CommandMenu = dynamic(
     () => import("@/src/components/system/CommandMenu"),
@@ -34,8 +35,9 @@ export const NAV_LINKS = [
     },
     {
         label: "Lab",
-        href: "/lab",
-        match: ["/lab", "/ai-engineering"],
+        // The Engineering Lab moved to its own docs site; /lab redirects there too.
+        href: labDocs.url,
+        match: [] as string[],
         icon: FlaskConical,
     },
     { label: "Journey", href: "/journey", match: ["/journey"], icon: Route },

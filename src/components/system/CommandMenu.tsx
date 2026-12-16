@@ -108,7 +108,8 @@ export default function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
     const actions = useMemo<CommandAction[]>(() => {
         const go = (href: string) => () => {
             onOpenChange(false)
-            router.push(href)
+            if (/^https?:\/\//.test(href)) window.location.assign(href)
+            else router.push(href)
         }
         const navActions = NAV_LINKS.filter(
             (link) => NAV_COMMAND_META[link.label],
