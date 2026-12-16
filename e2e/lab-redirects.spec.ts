@@ -16,7 +16,7 @@ test.describe("Engineering Lab redirects", () => {
     for (const [from, to] of cases) {
         test(`${from} redirects to the docs site`, async ({ request }) => {
             const response = await request.get(from, { maxRedirects: 0 })
-            expect(response.status()).toBe(307)
+            expect(response.status()).toBe(308)
             expect(response.headers()["location"].replace(/\/$/, "")).toBe(to)
         })
     }

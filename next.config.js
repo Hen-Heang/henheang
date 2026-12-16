@@ -4,7 +4,7 @@ const labDocs = require('./data/lab-docs.json');
 
 // The Engineering Lab moved to its own docs site. Each old /lab address goes to the matching
 // page there, so links from search results, the AI assistant and other sites keep working.
-// Temporary (307) for now; make them permanent once the docs site's address is final.
+// Permanent (308): the Lab lives at lab.henheang.site for good.
 const LAB = labDocs.url;
 const labRedirects = [
     { source: '/lab', destination: LAB },
@@ -20,7 +20,7 @@ const labRedirects = [
     { source: '/lab/handbook', destination: `${LAB}/lab/handbook/01-foundations` },
     // Hubs with no single counterpart (library, progress, systems, ...) open the docs home.
     { source: '/lab/:path*', destination: LAB },
-].map((r) => ({ ...r, permanent: false }));
+].map((r) => ({ ...r, permanent: true }));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
