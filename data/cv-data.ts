@@ -1,20 +1,27 @@
 /**
  * CV Data - Single Source of Truth
  * ================================
- * Edit ONLY this file to update your CV. Both /cv (portfolio-style) and
+ * Edit this file (plus data/experience.ts for work history) to update your CV. Both /cv (portfolio-style) and
  * /resume (ATS-friendly) render from this same data through `getSiteContent("cv")`.
  *
  * Sections you can update:
  *  - personal    → name, title, contact info, links
  *  - summary     → professional summary paragraph
- *  - experience  → work history (newest first)
+ *  - experience  → derived from data/experience.ts — edit work history there
  *  - education   → degrees, certifications, training
  *  - skills      → skill categories (text lists, no proficiency bars)
  *  - projects    → featured projects (`featured: true` shows on /resume too)
+ *  - certifications → picked from data/achievements.ts by id
+ *  - volunteering → completed entries from data/community.ts
  *  - languages   → spoken languages (text level, no percentages)
  */
 
 import { profileData } from "./profile"
+import { experiences } from "./experience"
+import { rawAchievements } from "./achievements"
+import { communityActivities } from "./community"
+import { positioning } from "@/src/lib/content/positioning"
+import type { ExperienceItem as TimelineExperience } from "@/src/lib/types"
 
 export type PersonalInfo = {
   name: string
@@ -74,11 +81,50 @@ export type SkillGroup = {
   items: string[]
 }
 
+export type CertificationItem = {
+  name: string
+  issuer: string
+  year: string
+}
+
+export type VolunteeringItem = {
+  role: string
+  title: string
+  audience: string
+  location: string
+}
+
+/**
+ * Work history comes from data/experience.ts (the same array the About
+ * timeline and homepage render), so the CV can't drift from the portfolio.
+ * "October 2025 — Present" → startDate "October 2025", endDate "Present".
+ */
+function toCvExperience(job: TimelineExperience): ExperienceItem {
+  const [startDate, endDate = ""] = job.period.split(/\s+[—–-]\s+/)
+  return {
+    company: job.company,
+    title: job.role,
+    location: job.location ?? "",
+    startDate: startDate.trim(),
+    endDate: endDate.trim(),
+    current: /present/i.test(endDate),
+    bullets: job.highlights ?? [],
+    stack: job.stack,
+  }
+}
+
+/**
+ * Certificates shown on the resume and CV, picked by id from
+ * data/achievements.ts (the verified list rendered on /about). Office-skills
+ * and wellbeing certificates stay on /about only.
+ */
+const CV_CERTIFICATE_IDS = ["15", "13", "12", "18", "19", "14", "11"]
+
 export const cvData: CVData = {
   personal: {
     name: profileData.fullName,
-    title: "Software Engineer – Backend & AI-Assisted Development",
-    subtitle: "Java · Spring Boot · MyBatis · PostgreSQL · Oracle · AI-Assisted Development",
+    title: positioning.headline,
+    subtitle: "Java · Spring Boot · MyBatis · SQL · Oracle · PostgreSQL · Digital Payments · AI-Assisted Development",
     photo: profileData.myImage,
     location: profileData.location,
     email: profileData.email,
@@ -88,43 +134,9 @@ export const cvData: CVData = {
   } satisfies PersonalInfo,
 
   summary:
-    "Software Engineer focused on backend systems and AI-assisted development, with 2+ years of experience building Java and Spring Boot applications in Cambodian and Korean enterprise environments. Currently maintaining and developing enterprise financial applications at Bizplay (Webcash Group) with Java, MyBatis, and Oracle SQL. Experienced in REST APIs, Spring Security, PostgreSQL, and SQL-driven business logic for financial and B2B platforms. I use AI coding assistants such as Claude Code and Codex for requirement analysis, codebase exploration, debugging, SQL analysis, test preparation, and review, and I remain responsible for verifying every change. I am learning Agent Harness, MCP, and evaluation concepts through structured practice; these are growth areas, not production experience.",
+    "Cambodian software engineer based in Seoul with 2+ years of experience building Java and Spring applications in Cambodian and Korean enterprise environments. At Bizplay (Webcash Group) I build and maintain enterprise financial applications, including digital payment and voucher systems, with Java, Spring, MyBatis, Oracle SQL, and JSP/jQuery screens. At KOSIGN I built Spring Boot and MyBatis REST APIs, PostgreSQL schemas, and JWT security for a B2B billing platform. I use Claude Code and Codex for requirement analysis, code exploration, debugging, SQL analysis, and review preparation, and I verify every change. Outside work I build Axio, an experimental AI-assisted development workspace, and the Engineering Lab, a software engineering guide in English and Khmer. Agent workflows, MCP, and evaluations are current learning areas, not production experience.",
 
-  experience: [
-    {
-      company: "Bizplay",
-      title: "Software Engineer – Backend & AI-Assisted Development",
-      location: "Seoul, South Korea",
-      startDate: "October 2025",
-      endDate: "Present",
-      current: true,
-      bullets: [
-        "Maintain and develop enterprise financial applications for government agencies and corporate clients (Bizplay, Webcash Group).",
-        "Implement Java and MyBatis business logic and write Oracle SQL queries.",
-        "Develop and maintain enterprise web interfaces, including voucher administration screens built with HTML, CSS, and jQuery.",
-        "Analyze technical requirements and system design before implementation.",
-        "Use AI coding assistants for code analysis, implementation, troubleshooting, and review preparation, while owning the correctness of each change.",
-        "Collaborate with development teams and follow established coding standards.",
-      ],
-      stack: ["Java", "MyBatis", "Oracle", "JavaScript", "jQuery", "HTML/CSS"],
-    },
-    {
-      company: "KOSIGN (Korea Software Innovation Global Network)",
-      title: "Software Engineer",
-      location: "Phnom Penh, Cambodia",
-      startDate: "January 2024",
-      endDate: "October 2025",
-      current: false,
-      bullets: [
-        "Developed Spring Boot and MyBatis REST APIs for WeBill365, a B2B billing product with Vietnamese banking integrations.",
-        "Designed PostgreSQL schemas and optimized query performance for high-volume transactions.",
-        "Implemented Spring Security with JWT authentication to secure enterprise-grade APIs.",
-        "Integrated Zalo, SMS, and Telegram delivery channels for transactional notifications.",
-        "Collaborated daily with Korean development teams on architecture design and code reviews.",
-      ],
-      stack: ["Java 8+", "Spring Boot", "Spring Security", "PostgreSQL", "MyBatis", "Next.js", "TypeScript"],
-    },
-  ] satisfies ExperienceItem[],
+  experience: experiences.map(toCvExperience),
 
   education: [
     {
@@ -152,53 +164,47 @@ export const cvData: CVData = {
 
   /**
    * Categorised skill lists. Order reflects priority for backend roles.
-   * IDE names (IntelliJ IDEA, WebStorm) are filtered out of the ATS resume
-   * view in ResumeSkills — they stay here for the portfolio CV only.
+   * Everything above "Currently Learning" is demonstrated in professional
+   * work or public projects; "Currently Learning" is labeled as such on every
+   * view. IDE names (IntelliJ IDEA, WebStorm) are filtered out of the ATS
+   * resume view in ResumeSkills — they stay here for the portfolio CV only.
    */
   skills: [
     {
       category: "Backend",
-      items: ["Java", "Spring Boot", "MyBatis", "Spring Security", "REST APIs", "Maven"],
+      items: ["Java", "Spring Boot", "Spring MVC", "MyBatis", "Spring Security", "REST APIs", "Maven"],
     },
     {
       category: "Database",
-      items: ["PostgreSQL", "Oracle", "MySQL", "SQL Optimization", "Schema Design"],
+      items: ["SQL", "Oracle", "PostgreSQL", "MySQL", "Schema Design", "Query Optimization"],
     },
     {
-      // Supporting capability, not the primary identity — kept as plain text
-      // tags (no proficiency levels) and placed after core backend/database
-      // skills. Every item here is verified: app/api/chat/route.ts (OpenAI
-      // Responses API), the Luyra Money Coach (Anthropic SDK, in the public
-      // Hen-Heang/luyra-web repo, built before Luyra merged into H-Space), and
-      // data/progress.ts "ai" entry (Claude Code, Codex, Prompt Design,
-      // AI-supported code review — self-reported, in progress).
-      category: "AI & Developer Productivity",
-      items: [
-        "Claude Code",
-        "Codex",
-        "Anthropic API",
-        "OpenAI API",
-        "LLM Integration",
-        "Prompt Design",
-        "AI-Assisted Code Review",
-      ],
+      category: "Web",
+      items: ["JSP", "JSTL", "jQuery", "JavaScript", "TypeScript", "Next.js", "React", "Tailwind CSS"],
     },
     {
-      category: "Frontend",
-      items: ["Next.js", "React", "TypeScript", "JavaScript", "jQuery", "Tailwind CSS"],
+      // Verified: Claude Code and Codex in daily work; OpenAI API in this site's
+      // assistant (app/api/chat/route.ts) and H-Space; Anthropic API in Luyra's
+      // former Money Coach (public Hen-Heang/luyra-web history).
+      category: "AI-Assisted Development",
+      items: ["Claude Code", "Codex", "AI-Assisted Code Review", "Prompt Design", "OpenAI API", "Anthropic API"],
     },
     {
       category: "Tools & Delivery",
-      items: ["DevOps Fundamentals", "Git", "GitHub", "IntelliJ IDEA", "WebStorm", "Postman", "Swagger", "Vercel", "Railway"],
+      items: ["Git", "GitHub", "GitHub Actions (CI)", "Postman", "Swagger", "IntelliJ IDEA", "WebStorm", "Vercel"],
+    },
+    {
+      category: "Currently Learning",
+      items: ["MCP", "Agent workflows", "AI evaluations", "Docker", "CI/CD pipelines", "Nginx"],
     },
   ] satisfies SkillGroup[],
 
   /**
-   * Featured projects. `featured: true` = shown on /resume (backend-first).
-   * /cv shows all of them. Set github/live/caseStudy to null when a link isn't
-   * publicly reachable — never leave a broken or misleading link.
-   * We Commerce is intentionally omitted here (unlisted/hidden everywhere,
-   * matching `hidden: true` on its data/projects.ts entry).
+   * Projects. `featured: true` = shown on /resume; /cv shows all of them.
+   * Names and GitHub links must match data/projects.ts (positioning.test.ts).
+   * Omit github when the repository is private, and set live/caseStudy to
+   * null when a link isn't publicly reachable — never leave a broken or
+   * misleading link. We Commerce stays omitted (hidden everywhere).
    */
   projects: [
     {
@@ -217,23 +223,88 @@ export const cvData: CVData = {
       featured: true,
     },
     {
-      // Luyra (personal finance) was merged into H-Space as its Finance area,
-      // so it is described here rather than as a separate project.
+      name: "AuthHub",
+      category: "Backend API",
+      description:
+        "Reusable authentication service as a multi-module Spring Boot 3.5 build, with a sample business API that consumes it.",
+      bullets: [
+        "Implemented JWT issue, refresh, and database-backed revocation, Google ID-token login, TOTP MFA with backup codes, RBAC, audit logging, and rate limiting.",
+        "Kept the schema under Flyway with Hibernate validation only, so schema drift fails at startup instead of silently.",
+      ],
+      technologies: ["Spring Boot 3", "Java 17", "Spring Security", "PostgreSQL", "Flyway"],
+      github: "https://github.com/Hen-Heang/authhub",
+      live: null,
+      caseStudy: "/projects/authhub",
+      featured: true,
+    },
+    {
+      name: "Axio",
+      category: "Developer Tool · Experimental",
+      description:
+        "Local-only workspace for AI-assisted development, built on AX Engineering Harness, my schema-checked engineering layer and CLI.",
+      bullets: [
+        "Built task-centered AI sessions: Claude Code in read-only plan mode, reusable prompt templates, and results recorded as unverified claims until quality gates pass.",
+        "Designed versioned JSON Schema contracts and an ax CLI that runs declared quality gates and executes Git, pull request, and deployment plans only after approval.",
+      ],
+      technologies: ["TypeScript", "Next.js 16", "React 19", "JSON Schema", "Claude Code"],
+      github: "https://github.com/Hen-Heang/Axio",
+      live: null,
+      caseStudy: "/projects/axio",
+      featured: true,
+    },
+    {
+      name: "Engineering Lab",
+      category: "Learning Platform",
+      description:
+        "Public software engineering guide in English and Khmer, from computer foundations to production engineering.",
+      bullets: [
+        "Wrote an eleven-level roadmap with practical backend, payment, and AI engineering lessons and hands-on labs.",
+        "Validate content and run the SQL exercises against embedded PostgreSQL on every build before deploying to Vercel.",
+      ],
+      technologies: ["VitePress", "Markdown", "Java", "SQL", "PostgreSQL"],
+      live: "https://lab.henheang.site",
+      caseStudy: "/projects/engineering-lab",
+      featured: true,
+    },
+    {
       name: "H-Space",
       category: "Full-Stack App",
       description:
-        "Personal software ecosystem on Next.js, Supabase, and Neon Postgres that brings my learning, finance, and productivity apps into one place — Hengo Learning for Korean and the Luyra finance workspace merged in as Finance.",
+        "Personal productivity and learning hub on Next.js and Supabase, including Hengo Learning for Korean with spaced repetition and AI coaching.",
       bullets: [
-        "Merged the standalone Luyra finance app into H-Space: transactions, budgets, savings, reviews, reports, and scheduled Telegram/email alerts behind server-only route handlers that scope every Neon query to an explicitly linked account.",
         "Kept learning data behind Supabase RLS and routed authenticated AI work through JWT-verified Next.js handlers with per-user limits, using OpenAI and the Vercel AI SDK.",
+        "Merged the Luyra finance app in as a staged migration, then froze Finance as read-only when finance moved back to Luyra.",
       ],
       technologies: ["Next.js 16", "React 19", "TypeScript", "Supabase", "Neon Postgres", "Vercel AI SDK", "OpenAI"],
       github: "https://github.com/Hen-Heang/h-space",
       live: "https://hengo.henheang.site/home",
       caseStudy: "/projects/hengo",
-      featured: true,
+      featured: false,
+    },
+    {
+      name: "Luyra",
+      category: "Full-Stack App · In transition",
+      description:
+        "Mobile-first personal finance app for spending, budgets, savings, and monthly reviews, being restarted as a standalone app.",
+      bullets: [
+        "Scheduled Telegram, email, and web push reports, with ownership checks on every write that stores a category or payment method.",
+      ],
+      technologies: ["Next.js 16", "TypeScript", "Supabase Auth", "PostgreSQL", "Zod"],
+      github: "https://github.com/Hen-Heang/luyra-web",
+      live: "https://luyra.henheang.site",
+      caseStudy: "/projects/luyra",
+      featured: false,
     },
   ] satisfies ProjectItem[],
+
+  certifications: rawAchievements
+    .filter((achievement) => CV_CERTIFICATE_IDS.includes(achievement.id))
+    .sort((a, b) => CV_CERTIFICATE_IDS.indexOf(a.id) - CV_CERTIFICATE_IDS.indexOf(b.id))
+    .map(({ title, issuer, date }) => ({ name: title, issuer, year: date })),
+
+  volunteering: communityActivities
+    .filter((activity) => activity.status === "completed")
+    .map(({ role, title, audience, location }) => ({ role, title, audience, location })),
 
   languages: profileData.languages,
 }
@@ -251,5 +322,8 @@ export type CVData = {
   education: EducationItem[]
   skills: SkillGroup[]
   projects: ProjectItem[]
+  /** Optional so older admin-managed CV rows without these sections still parse. */
+  certifications?: CertificationItem[]
+  volunteering?: VolunteeringItem[]
   languages: LanguageItem[]
 }

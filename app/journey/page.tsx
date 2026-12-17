@@ -5,17 +5,13 @@ import { JourneyProgress } from "@/src/components/journey/JourneyProgress"
 import { Container } from "@/src/components/system/Container"
 import { Eyebrow } from "@/src/components/system/Eyebrow"
 import { SectionHeading } from "@/src/components/system/SectionHeading"
+import { pageMetadata } from "@/src/lib/content/page-metadata"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title: "What I’m Working On",
     description: "Hen Heang’s current backend engineering, DevOps, AX Engineering, Korean communication, and active project milestones.",
-    alternates: { canonical: "/journey" },
-    openGraph: {
-        title: "What I’m Working On — Hen Heang",
-        description: "A milestone-based view of current engineering work, learning, and active projects.",
-        type: "website",
-    },
-}
+    path: "/journey",
+})
 
 function formatUpdatedAt(value: string): string {
     return new Intl.DateTimeFormat("en-US", {

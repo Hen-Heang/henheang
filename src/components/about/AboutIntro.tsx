@@ -29,7 +29,7 @@ export function AboutIntro({ profile }: { profile: ProfileContentParsed }) {
                     <div className="relative aspect-square w-32 overflow-hidden rounded-xl border border-border md:w-full">
                         <Image
                             src={profile.myImage}
-                            alt={profile.fullName}
+                            alt={`Portrait of ${profile.fullName}`}
                             fill
                             sizes="(min-width: 768px) 160px, 128px"
                             className="object-cover"

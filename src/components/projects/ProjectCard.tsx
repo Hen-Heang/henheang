@@ -4,6 +4,12 @@ import Image from "next/image"
 import { ArrowRight, ExternalLink } from "lucide-react"
 import { GithubIcon } from "@/src/components/icons/social"
 import { cn } from "@/src/lib/utils/utils"
+import {
+    availabilityDot,
+    getLiveLinkLabel,
+    getProjectAvailability,
+    hasLiveLink,
+} from "@/src/lib/utils/project-status"
 import type { Project } from "@/src/lib/types"
 
 /**
@@ -13,14 +19,9 @@ import type { Project } from "@/src/lib/types"
  * so there is no nested-link conflict and no hover-only affordance.
  */
 export function ProjectCard({ project }: { project: Project }) {
-    const isLive = Boolean(project.demo && project.demo !== "#")
-    const availability = project.confidential
-        ? { label: "Private", dot: "bg-warning" }
-        : isLive
-          ? { label: "Live", dot: "bg-success" }
-          : project.github
-            ? { label: "Source", dot: "bg-brand" }
-            : { label: "Case study", dot: "bg-fg-muted" }
+    const isLive = hasLiveLink(project)
+    const availability = getProjectAvailability(project)
+    const liveLabel = getLiveLinkLabel(project)
 
     return (
         <div
@@ -40,6 +41,7 @@ export function ProjectCard({ project }: { project: Project }) {
             >
                 <Image
                     src={project.image}
+                    // Decorative: the card's heading and description carry the content.
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -62,7 +64,7 @@ export function ProjectCard({ project }: { project: Project }) {
                     )}
                     <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-fg-muted">
                         <span
-                            className={`h-1.5 w-1.5 rounded-full ${availability.dot}`}
+                            className={`h-1.5 w-1.5 rounded-full ${availabilityDot[availability.tone]}`}
                             aria-hidden="true"
                         />
                         {availability.label}
@@ -158,9 +160,9 @@ export function ProjectCard({ project }: { project: Project }) {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-fg-secondary transition-colors hover:text-fg"
-                                aria-label={`Live demo: ${project.title} (opens in a new tab)`}
+                                aria-label={`${liveLabel}: ${project.title} (opens in a new tab)`}
                             >
-                                Live demo
+                                {liveLabel}
                                 <ExternalLink size={12} aria-hidden />
                             </a>
                         )}

@@ -83,6 +83,8 @@ function mapProject(r: any): unknown {
     github: hideSourceLink ? undefined : (legacyHengo ? s.github : r.github ?? s?.github ?? undefined),
     demo: r.demo ?? undefined,
     featured: s?.featured,
+    status: s?.status,
+    liveLabel: s?.liveLabel,
     hidden: s?.hidden,
     previewImage: s?.previewImage,
     category: s?.category,

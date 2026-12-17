@@ -45,6 +45,15 @@ const tokenize = (text: string): string[] =>
             .filter((token) => token.length > 1),
     )
 
+/**
+ * The portfolio's subject. Every section is about him, so his name carries no
+ * retrieval signal — and as a substring it falsely matches keywords such as
+ * "hengo" and "authentication", crowding real matches out of the context
+ * budget ("Does Hen know Docker?" ranked H-Space and AuthHub above skills).
+ * Identity sections are core and always included, so nothing is lost.
+ */
+const SUBJECT_NAME_TOKENS = new Set(["hen", "heang", "heang's", "hen's"])
+
 function scoreSection(section: KnowledgeSection, queryTokens: string[]): number {
     let score = 0
     for (const token of queryTokens) {
@@ -80,7 +89,7 @@ export interface RankSectionsOptions {
  */
 export function rankSections(query: string, sections: KnowledgeSection[], options: RankSectionsOptions = {}): KnowledgeSection[] {
     const { relativeScoreCutoff = RELATIVE_SCORE_CUTOFF, limit } = options
-    const queryTokens = tokenize(query)
+    const queryTokens = tokenize(query).filter((token) => !SUBJECT_NAME_TOKENS.has(token))
 
     const scored = sections
         .map((section) => ({ section, score: scoreSection(section, queryTokens) }))

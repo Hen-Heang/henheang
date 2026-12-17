@@ -30,7 +30,10 @@ export interface ProcessStep {
 }
 
 /** Broad shape of the system — drives the category label on cards and the flagship panel. */
-export type ProjectCategory = "Backend API" | "Full-Stack Application" | "Enterprise System" | "Frontend Application"
+export type ProjectCategory = "Backend API" | "Full-Stack Application" | "Enterprise System" | "Frontend Application" | "Developer Tool" | "Learning Platform"
+
+/** Verified current state, shown on cards and case studies. Leave unset when it hasn't been confirmed. */
+export type ProjectStatus = "Live" | "In development" | "Experimental" | "In transition"
 
 /** Who the work was built for — distinguishes solo/team side projects, paid company work, and practice/learning repos that aren't standalone products. */
 export type ProjectOwnership = "Personal Project" | "Team Project" | "Professional Work" | "Learning Lab"
@@ -46,6 +49,9 @@ export interface Project {
     github?: string
     demo?: string
     featured?: boolean
+    status?: ProjectStatus
+    /** Label for the `demo` link when "Live demo" would mislead — e.g. "Visit site" for a public site, "Open app" for a sign-in app. */
+    liveLabel?: string
     /** Excluded from all public listings (home, /projects, sitemap) while keeping its case-study data intact. */
     hidden?: boolean
     /** Show the poster image in the homepage Selected Work panel instead of the architecture/api/database/workflow preview that `getProjectPreview` would otherwise pick. */

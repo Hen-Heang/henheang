@@ -33,7 +33,7 @@ test.describe("Homepage polish", () => {
         const main = page.locator("main")
         await expect(main.getByText(positioning.description)).toBeVisible()
         await expect(
-            main.getByRole("link", { name: "View Backend Work" }),
+            main.getByRole("link", { name: "View Selected Work" }),
         ).toHaveAttribute("href", "#work")
 
         const resumeLinks = main.getByRole("link", {

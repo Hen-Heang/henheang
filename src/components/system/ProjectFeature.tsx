@@ -8,6 +8,11 @@ import {
     type ProjectPreview,
 } from "@/src/lib/utils/project-preview"
 import { cn } from "@/src/lib/utils/utils"
+import {
+    getLiveLinkLabel,
+    getProjectAvailability,
+    hasLiveLink,
+} from "@/src/lib/utils/project-status"
 import type { Project } from "@/src/lib/types"
 
 interface ProjectFeatureProps {
@@ -34,14 +39,9 @@ export function ProjectFeature({
     reverse = false,
     homepage = false,
 }: ProjectFeatureProps) {
-    const isLive = Boolean(project.demo && project.demo !== "#")
-    const availabilityLabel = project.confidential
-        ? "Private"
-        : isLive
-          ? "Live"
-          : project.github
-            ? "Source"
-            : "Case study"
+    const isLive = hasLiveLink(project)
+    const availabilityLabel = getProjectAvailability(project).label
+    const liveLabel = getLiveLinkLabel(project)
     const shortTitle = project.title.split("—")[0].trim()
     const preview: ProjectPreview =
         homepage && project.architecture?.length
@@ -295,9 +295,9 @@ export function ProjectFeature({
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-fg-secondary transition-colors hover:text-fg"
-                            aria-label={`Open ${shortTitle} live site (opens in a new tab)`}
+                            aria-label={`${liveLabel}: ${shortTitle} (opens in a new tab)`}
                         >
-                            Live site
+                            {liveLabel}
                             <ExternalLink size={12} aria-hidden />
                         </a>
                     )}

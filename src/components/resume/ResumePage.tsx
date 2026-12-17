@@ -11,6 +11,7 @@ import { ResumeExperience } from "./ResumeExperience"
 import { ResumeProjects } from "./ResumeProjects"
 import { ResumeEducation } from "./ResumeEducation"
 import { ResumeLanguages } from "./ResumeLanguages"
+import { ResumeCertifications } from "./ResumeCertifications"
 import { ResumePrintButton } from "./ResumePrintButton"
 import type { CVData } from "@/data/cv-data"
 
@@ -57,6 +58,7 @@ export function ResumePage({ cv }: { cv: CVData }) {
           <ResumeExperience cv={cv} />
           <ResumeProjects cv={cv} />
           <ResumeEducation cv={cv} />
+          <ResumeCertifications cv={cv} />
           <ResumeLanguages cv={cv} />
         </main>
       </div>
