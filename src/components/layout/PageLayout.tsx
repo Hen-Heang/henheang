@@ -20,7 +20,7 @@ export function PageLayout({
 }: PageLayoutProps) {
     return (
         <div
-            className={`min-h-screen bg-background pb-[calc(7rem+env(safe-area-inset-bottom))] font-sans text-fg lg:pb-0 ${className}`}
+            className={`min-h-page pb-tabbar bg-background font-sans text-fg ${className}`}
         >
             <a
                 href="#main"

@@ -41,9 +41,9 @@ export function Hero({
     ]
 
     return (
-        <section className="pb-12 pt-10 sm:pt-14 md:pb-16 md:pt-20">
+        <section className="pb-12 pt-6 sm:pt-14 md:pb-16 md:pt-20 landscape-short:!pb-8 landscape-short:!pt-4">
             <Container>
-                <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
+                <div className="grid items-start gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-14">
                     <div className="flex max-w-xl flex-col items-start lg:col-span-5">
                         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-secondary">
                             <span>Based in {profile.location}</span>
@@ -60,13 +60,13 @@ export function Hero({
                             </span>
                         </p>
 
-                        <div className="mt-5">
-                            <h1 className="text-balance text-hero text-fg">
+                        <div className="mt-4 sm:mt-5">
+                            <h1 className="text-balance text-hero text-fg landscape-short:text-[2.75rem]">
                                 {profile.name}
                             </h1>
                         </div>
 
-                        <p className="mt-4 text-lg font-semibold leading-snug text-fg sm:text-xl">
+                        <p className="mt-3 text-[1.1875rem] font-semibold leading-snug text-fg sm:mt-4 sm:text-xl">
                             {positioning.title}
                             <span className="block font-medium text-fg-secondary">
                                 <KeepHyphenated
@@ -75,7 +75,7 @@ export function Hero({
                             </span>
                         </p>
 
-                        <p className="mt-6 text-balance text-base leading-relaxed text-fg sm:text-lg">
+                        <p className="mt-5 text-pretty text-[1.0625rem] leading-relaxed text-fg sm:mt-6 sm:text-lg">
                             {positioning.description}
                         </p>
 
@@ -97,11 +97,11 @@ export function Hero({
                         {/* Phones: the long supporting paragraph moves below the
                             actions and stats so the primary button is in the
                             first screen. DOM order (and reading order) is unchanged. */}
-                        <p className="order-1 mt-6 text-sm leading-relaxed text-fg-muted sm:order-none sm:mt-4 sm:text-base">
+                        <p className="order-1 mt-6 text-[0.9375rem] leading-relaxed text-fg-secondary sm:order-none sm:mt-4 sm:text-base sm:text-fg-muted">
                             {positioning.supporting}
                         </p>
 
-                        <div className="mt-8 w-full">
+                        <div className="mt-7 w-full sm:mt-8">
                             <div className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                                 <Link
                                     href="#work"

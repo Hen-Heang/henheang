@@ -10,6 +10,7 @@ import {
     MoreHorizontal,
     UserRound,
 } from "lucide-react"
+import { isTabActive, MORE_ROUTES } from "./mobile-tab-routes"
 
 const TABS = [
     { label: "Home", href: "/", match: ["/"], icon: House },
@@ -30,52 +31,61 @@ const TABS = [
     },
 ] as const
 
-function isActive(pathname: string, match: readonly string[]): boolean {
-    return match.some(
-        (item) => pathname === item || pathname.startsWith(`${item}/`),
-    )
-}
-
 interface MobileTabBarProps {
     onMore: () => void
     moreButtonRef: RefObject<HTMLButtonElement | null>
     moreActive?: boolean
 }
 
-/** Compact iOS-style navigation for narrow screens. */
+const itemBase =
+    "relative flex min-h-[var(--tabbar-item-h)] flex-col items-center justify-center gap-0.5 rounded-[1.125rem] px-1 text-[0.6875rem] font-medium leading-none tracking-tight transition-[color,background-color,transform] duration-200 active:scale-[0.94] motion-reduce:active:scale-100 landscape-short:flex-row landscape-short:gap-1.5 landscape-short:text-xs"
+const itemOn =
+    "bg-fg/[0.06] text-brand dark:bg-white/[0.09]"
+const itemOff = "text-fg-secondary hover:text-fg"
+
+/**
+ * Floating iOS-style tab bar for narrow screens (hidden from lg up).
+ *
+ * Exactly one destination is marked current: Home on "/", Work on the
+ * project list and every case study, About, Resume (and /cv). "More" is a
+ * button, not a page, so it never takes aria-current; it only looks selected
+ * while its sheet is open or on a page that is reachable from that sheet
+ * (Journey, Contact).
+ */
 export function MobileTabBar({
     onMore,
     moreButtonRef,
     moreActive = false,
 }: MobileTabBarProps) {
-    const pathname = usePathname()
-    const moreSelected =
-        moreActive || !TABS.some((tab) => isActive(pathname, tab.match))
+    const pathname = usePathname() ?? "/"
+    const onMoreRoute = MORE_ROUTES.some((route) =>
+        isTabActive(pathname, [route]),
+    )
+    const moreSelected = moreActive || onMoreRoute
 
     return (
         <nav
             aria-label="Mobile navigation"
-            className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-[120] rounded-[26px] border border-white/35 bg-background/90 p-1.5 shadow-[0_12px_36px_-12px_rgb(0_0_0_/0.35)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-background/85 lg:hidden"
+            data-tab-bar
+            className="glass-surface fixed bottom-[calc(var(--tabbar-offset)+env(safe-area-inset-bottom,0px))] left-1/2 z-[120] w-[calc(100%-2*max(0.75rem,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)))] max-w-md -translate-x-1/2 rounded-[1.625rem] border border-[color:var(--glass-border)] p-[var(--tabbar-pad)] shadow-[0_8px_28px_-10px_rgb(0_0_0_/0.28)] transition-[opacity,transform] duration-200 motion-reduce:transition-none lg:hidden landscape-short:max-w-lg"
         >
             <div className="grid grid-cols-5 items-stretch gap-0.5">
                 {TABS.map((tab) => {
-                    const active = isActive(pathname, tab.match)
+                    const active = isTabActive(pathname, tab.match)
                     const Icon = tab.icon
                     return (
                         <Link
                             key={tab.label}
                             href={tab.href}
                             aria-current={active ? "page" : undefined}
-                            className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-[21px] px-1 text-xs font-semibold tracking-tight transition-colors active:scale-95 ${
-                                active
-                                    ? "bg-surface/90 text-brand shadow-sm ring-1 ring-black/5 dark:bg-white/10 dark:ring-white/10"
-                                    : "text-fg-muted hover:bg-surface/60 hover:text-fg"
-                            }`}
+                            data-active={active || undefined}
+                            className={`${itemBase} ${active ? itemOn : itemOff}`}
                         >
                             <Icon
-                                size={19}
-                                strokeWidth={active ? 2.25 : 1.9}
+                                size={21}
+                                strokeWidth={active ? 2.1 : 1.75}
                                 aria-hidden="true"
+                                className="landscape-short:size-[18px]"
                             />
                             <span>{tab.label}</span>
                         </Link>
@@ -85,20 +95,17 @@ export function MobileTabBar({
                     ref={moreButtonRef}
                     type="button"
                     onClick={onMore}
-                    aria-label="Open more navigation"
-                    aria-current={moreSelected ? "page" : undefined}
+                    aria-label="More navigation"
                     aria-expanded={moreActive}
                     aria-haspopup="dialog"
-                    className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-[21px] px-1 text-xs font-semibold tracking-tight transition-colors active:scale-95 ${
-                        moreSelected
-                            ? "bg-surface/90 text-brand shadow-sm ring-1 ring-black/5 dark:bg-white/10 dark:ring-white/10"
-                            : "text-fg-muted hover:bg-surface/60 hover:text-fg"
-                    }`}
+                    data-active={moreSelected || undefined}
+                    className={`${itemBase} ${moreSelected ? itemOn : itemOff}`}
                 >
                     <MoreHorizontal
-                        size={20}
-                        strokeWidth={moreSelected ? 2.25 : 1.9}
+                        size={21}
+                        strokeWidth={moreSelected ? 2.1 : 1.75}
                         aria-hidden="true"
+                        className="landscape-short:size-[18px]"
                     />
                     <span>More</span>
                 </button>

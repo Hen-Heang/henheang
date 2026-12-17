@@ -2,14 +2,14 @@ import { cn } from "@/src/lib/utils/utils"
 
 /**
  * The public site's two action styles. One filled primary per view; every
- * other action is the outlined secondary or a text link. Both are 44px tall
- * so they stay comfortable touch targets.
+ * other action is the outlined secondary or a text link. 48px tall on touch
+ * screens (iOS-style thumb targets), 44px from lg.
  *
  * Kept as class strings rather than a component because the call sites are a
  * mix of next/link, plain anchors and buttons.
  */
 const base =
-    "inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors duration-200 active:scale-[0.98] motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50"
+    "inline-flex h-12 items-center justify-center gap-2 rounded-[0.875rem] px-5 text-[0.9375rem] font-semibold lg:h-11 lg:rounded-xl lg:text-sm transition-colors duration-200 active:scale-[0.98] motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50"
 
 export const primaryAction = cn(
     base,
@@ -18,7 +18,7 @@ export const primaryAction = cn(
 
 export const secondaryAction = cn(
     base,
-    "border border-border-strong bg-background text-fg hover:bg-surface-hover",
+    "border border-border-strong bg-background text-fg hover:bg-surface-hover active:bg-surface-hover",
 )
 
 /**

@@ -68,7 +68,7 @@ export function Footer() {
 
     return (
         <footer className="border-t border-border bg-surface">
-            <div className="mx-auto max-w-content px-4 py-16 sm:px-6">
+            <div className="px-safe mx-auto max-w-content py-12 sm:py-16">
                 <div className="grid gap-12 md:grid-cols-12">
                     <div className="md:col-span-6">
                         {/* Same photo + wordmark lockup as SiteHeader, so the site has one brand mark. */}

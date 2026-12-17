@@ -46,12 +46,12 @@ export function ContactPageClient() {
     const otherCards = contactCards.filter((card) => !PRIMARY.includes(card.title))
 
     return (
-        <div className="min-h-screen bg-background text-fg">
+        <div className="min-h-page pb-tabbar bg-background text-fg">
             <SiteHeader />
 
-            <main className="py-section pt-12 md:pt-16">
+            <main className="py-section pt-8 sm:pt-12 md:pt-16">
                 <Container>
-                    <div className="mb-16 max-w-2xl">
+                    <div className="mb-10 max-w-2xl sm:mb-16">
                         <Eyebrow className="mb-4">
                             <MessageSquare size={12} className="mr-1 inline" aria-hidden /> Contact
                         </Eyebrow>
@@ -63,7 +63,7 @@ export function ContactPageClient() {
                     </div>
 
                     <div className="grid gap-8 lg:grid-cols-12">
-                        <div className="rounded-xl border border-border bg-surface p-8 lg:col-span-7 md:p-10">
+                        <div className="rounded-2xl border border-border bg-surface p-5 sm:p-8 lg:col-span-7 md:p-10">
                             <h2 className="mb-8 text-lg font-semibold text-fg">Drop me a line</h2>
                             <ContactForm />
                         </div>

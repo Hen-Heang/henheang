@@ -369,3 +369,159 @@
     background-clip: content-box;
   }
 }
+
+/* -------------------------------------------------------------------------
+   Mobile / iOS Safari layer.
+
+   The page runs edge to edge (viewport-fit=cover), so every fixed or sticky
+   surface pads itself with env(safe-area-inset-*) exactly once: the header
+   takes the top and side insets, the tab bar the bottom and side insets, and
+   page content reserves the tab bar's footprint via --tabbar-space.
+   ------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    --page-gutter: 1rem;
+    --tabbar-item-h: 3.25rem; /* 52px: above the 44px minimum target */
+    --tabbar-pad: 0.375rem;
+    --tabbar-offset: 0.625rem; /* gap between the bar and the screen edge */
+    /* What page content must leave free at the bottom on phones: the bar,
+       its offset, the home-indicator inset, and a little breathing room. */
+    --tabbar-space: calc(
+      var(--tabbar-item-h) + 2 * var(--tabbar-pad) + var(--tabbar-offset) +
+        env(safe-area-inset-bottom, 0px) + 1.5rem
+    );
+    --glass-bg: hsl(var(--background) / 0.86);
+    --glass-border: hsl(var(--fg) / 0.08);
+  }
+
+  .dark {
+    --glass-bg: hsl(var(--surface) / 0.82);
+    --glass-border: hsl(0 0% 100% / 0.09);
+  }
+
+  @media (min-width: 640px) {
+    :root {
+      --page-gutter: 1.5rem;
+    }
+  }
+
+  /* Short landscape phones (iPhone 15 Pro Max is 932 x 430): a slimmer bar
+     so it doesn't eat a fifth of the screen height. */
+  @media (orientation: landscape) and (max-height: 500px) {
+    :root {
+      --tabbar-item-h: 2.75rem; /* still 44px */
+      --tabbar-pad: 0.25rem;
+      --tabbar-offset: 0.375rem;
+    }
+  }
+
+  html {
+    /* Stop iOS inflating text after rotating to landscape. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* No grey flash on tap; controls give their own pressed feedback.
+     touch-action: manipulation removes the double-tap-zoom delay without
+     disabling pinch zoom. */
+  a,
+  button,
+  [role="button"],
+  summary,
+  label {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* iOS zooms the page when a focused field is under 16px. The element +
+     :not() selectors outrank single Tailwind text-* utilities on purpose. */
+  @media (max-width: 1023.98px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+    textarea,
+    select {
+      font-size: max(16px, 1em);
+    }
+  }
+}
+
+@layer components {
+  /* Translucent chrome (header, tab bar). Kept to these small surfaces:
+     backdrop blur on article-sized areas is expensive on phones. */
+  .glass-surface {
+    background-color: var(--glass-bg);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-surface {
+      background-color: hsl(var(--background));
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-surface {
+      background-color: hsl(var(--background));
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  /* Horizontal page padding that also clears landscape side insets
+     (camera housing on one side, rounded corners on both). */
+  .px-safe {
+    padding-left: max(var(--page-gutter), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--page-gutter), env(safe-area-inset-right, 0px));
+  }
+
+  /* Reserve the tab bar's footprint below lg, where the bar is shown. */
+  .pb-tabbar {
+    padding-bottom: var(--tabbar-space);
+  }
+  @media (min-width: 1024px) {
+    .pb-tabbar {
+      padding-bottom: 0;
+    }
+  }
+
+  /* Full-height shells: svh where supported, so the page never jumps as
+     Safari's toolbars expand and collapse; vh as the fallback. */
+  .min-h-page {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  /* While a text field has focus on a phone, the on-screen keyboard is up:
+     tuck the tab bar away so it neither covers the field nor floats above
+     the keyboard. Pure CSS, so it also works before hydration. */
+  @media (max-width: 1023.98px) {
+    body:has(
+        :is(
+            input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]),
+            textarea,
+            select,
+            [contenteditable="true"]
+          ):focus
+      )
+      [data-tab-bar] {
+      opacity: 0;
+      transform: translateY(calc(100% + 2rem));
+      pointer-events: none;
+    }
+  }
+}
+
+/* The ATS resume is typeset at print sizes (10.5px body) so the PDF matches
+   the page. On phone screens only, zoom the document so body text lands
+   around 15px and reflows to the narrower width; desktop and print keep the
+   original scale. */
+@media screen and (max-width: 639.98px) {
+  .resume-doc {
+    zoom: 1.4;
+  }
+}
+@media screen and (min-width: 640px) and (max-width: 767.98px) {
+  .resume-doc {
+    zoom: 1.2;
+  }
+}
