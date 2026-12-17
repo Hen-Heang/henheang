@@ -1,0 +1,227 @@
+{
+  "projects": [
+    {
+      "id": "8d68e60d-03b4-486b-80e8-4ab2fdbb7266",
+      "demo": "#",
+      "role": "Solo Developer — Backend",
+      "slug": "h-phsar",
+      "image": "/image/h-phsar-preview.svg",
+      "title": "H-Phsar — B2B Marketplace API",
+      "github": "https://github.com/Hen-Heang/h-phsar-api",
+      "duration": "2026 — Present",
+      "features": [
+        "Email OTP verification and JWT-secured sessions",
+        "Distributor catalog, inventory, and store management",
+        "Retailer carts, ordering, tracking, ratings, and bookmarks",
+        "Explicit order transitions with real-time WebSocket notifications"
+      ],
+      "overview": "H-Phsar digitizes wholesale ordering between Cambodian distributors and retailers. Each role gets a focused API for store management, purchasing, fulfillment, reporting, and notifications.",
+      "solutions": [
+        "Separated role-specific APIs over one shared relational model",
+        "Enforced every order transition through an explicit state machine"
+      ],
+      "team_size": "1 developer",
+      "challenges": [
+        "Modeling two user roles without duplicating marketplace logic",
+        "Preventing invalid or out-of-order order status changes"
+      ],
+      "created_at": "2026-07-06T01:13:24.406264+00:00",
+      "sort_order": 0,
+      "updated_at": "2026-07-06T01:13:24.406264+00:00",
+      "description": "A Spring Boot marketplace API connecting distributors and retailers through catalogs, carts, controlled order transitions, and real-time notifications.",
+      "technologies": [
+        "Spring Boot 3",
+        "Java 17",
+        "MyBatis",
+        "PostgreSQL",
+        "Spring Security",
+        "WebSocket"
+      ],
+      "technical_details": "Spring Boot 3.2 and Java 17 with MyBatis, PostgreSQL, Flyway, Spring Security, WebSocket, and OpenAPI. Role-scoped controllers and queries keep distributor and retailer workflows separate."
+    },
+    {
+      "id": "1b3d7cb2-ada1-4eee-970e-4019cf7c1bdb",
+      "demo": "#",
+      "role": "Solo Developer — Backend",
+      "slug": "authhub",
+      "image": "/image/authhub-preview.svg",
+      "title": "AuthHub — Reusable Authentication Service",
+      "github": "https://github.com/Hen-Heang/authhub",
+      "duration": "2026 — Present",
+      "features": [
+        "JWT access and refresh flows with database-backed revocation",
+        "TOTP MFA with hashed one-time recovery codes",
+        "RBAC administration, account recovery, and rate limiting",
+        "Audit logging plus a sample todo API secured by the auth module"
+      ],
+      "overview": "AuthHub separates authentication from business features through a Gradle multi-module design. A sample todo API consumes the security module, proving the auth service works beyond an isolated demo.",
+      "solutions": [
+        "Stored refresh, revoked, reset, and verification tokens in PostgreSQL",
+        "Made MFA an explicit second step with hashed single-use recovery codes"
+      ],
+      "team_size": "1 developer",
+      "challenges": [
+        "Supporting revocation and account recovery around stateless JWTs",
+        "Adding MFA without weakening the existing password login flow"
+      ],
+      "created_at": "2026-07-12T03:17:11.193419+00:00",
+      "sort_order": 1,
+      "updated_at": "2026-07-12T03:17:11.193419+00:00",
+      "description": "A reusable Spring Boot authentication service with JWT refresh and revocation, MFA, RBAC, audit logging, and a sample secured API.",
+      "technologies": [
+        "Spring Boot 3",
+        "Java 17",
+        "PostgreSQL",
+        "Spring Security",
+        "JPA",
+        "Flyway"
+      ],
+      "technical_details": "Spring Boot 3.5 and Java 17 in a Gradle multi-module build. PostgreSQL and Flyway own persistent auth state; Spring Security, JPA, MapStruct, CI checks, and a real Postgres test service support the implementation."
+    },
+    {
+      "id": "f442e06d-5980-41d1-9e92-3da1f6df6e2b",
+      "demo": "https://hengo.henheang.site/home",
+      "role": "Solo Developer",
+      "slug": "hengo",
+      "image": "/image/hengo-preview.svg",
+      "title": "H-Space — Personal Software Ecosystem",
+      "github": "https://github.com/Hen-Heang/h-space",
+      "duration": "2024 — Present",
+      "features": [
+        "Dashboard linking each connected application and its source code",
+        "Finance (from Luyra): transactions, recurring entries, budgets, savings goals, subscriptions, and analytics",
+        "Monthly reviews with a next-month budget plan, printable reports, and CSV/JSON export",
+        "Scheduled budget alerts and weekly/monthly reports by Telegram or email",
+        "Hengo Learning: vocabulary capture, spaced repetition, and practice sessions",
+        "Korean Coach with AI feedback for speaking, listening, and mistake review"
+      ],
+      "overview": "H-Space is my personal software ecosystem. Hengo Learning keeps the original Korean-learning data and routes. Luyra, formerly a standalone app, now runs inside H-Space as Finance (/finance) — transactions, budgets, savings, reviews, reports, and scheduled alerts — with records in a separate Neon Postgres database.",
+      "solutions": [
+        "Kept a few primary destinations, preserved hidden routes, and kept standalone Luyra as the rollback during the merge",
+        "Server-only finance routes resolve an explicit account link and scope every Neon query by it",
+        "Secret-protected Vercel Cron routes; sent reports are recorded per month and channel so reruns never resend"
+      ],
+      "team_size": "1 developer",
+      "challenges": [
+        "Simplifying a broad platform without deleting working features or user data",
+        "Merging a separately deployed finance app without exposing finance records to the browser",
+        "Running scheduled finance jobs without an always-on server or duplicate deliveries"
+      ],
+      "created_at": "2026-07-06T01:13:24.406264+00:00",
+      "sort_order": 2,
+      "updated_at": "2026-11-20T01:04:53.002923+00:00",
+      "description": "A personal software ecosystem that brings my learning, finance, and productivity tools into one Next.js app — Hengo Learning for Korean, plus the Luyra finance app merged in as Finance.",
+      "technologies": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Supabase",
+        "Neon Postgres",
+        "Vercel Cron",
+        "Vercel AI SDK",
+        "OpenAI",
+        "Tailwind CSS"
+      ],
+      "technical_details": "Next.js 16 and React 19 SPA over Supabase Auth and Postgres with RLS. AI routes verify the Supabase JWT and call OpenAI through the Vercel AI SDK for feedback, streaming, and voice coaching. Finance runs through server-only /api/finance routes that reuse Luyra's services and repositories over a separate Neon database, and Vercel Cron runs its recurring and alert jobs behind a shared secret."
+    },
+    {
+      "id": "6edfb70d-27ec-45f7-a54e-2c6cb29fa2a5",
+      "demo": "https://vstv-agents.vercel.app/",
+      "role": "Solo Developer — Full-Stack",
+      "slug": "vstv-agent",
+      "image": "/image/vstv-logo-mark.png",
+      "title": "VSTV Agent — Real Estate Platform & Operations Console",
+      "github": "https://github.com/Hen-Heang/vstv-agent-web",
+      "duration": "2024 — Present",
+      "features": [
+        "Public property discovery and agent/contact flows",
+        "Protected staff workspace with role-aware access",
+        "Searchable unit inventory and availability workflows",
+        "Two-step CSV preview and confirmed import",
+        "Scheduled Telegram publishing with private-field redaction"
+      ],
+      "overview": "VSTV Agent is a full-stack real-estate application for VSTV Agent (Cambodia) Co., Ltd. The public site presents rental properties, services, agents, contact paths, and location information; the protected admin console manages staff, units, availability, imports, inquiries, and operational settings.",
+      "solutions": [
+        "A stable /api/v1 boundary lets Spring Boot and Next.js migrate domain by domain",
+        "Server-side mapping and public-safe formatting omit sensitive fields before delivery",
+        "Preview/confirm imports and durable delivery claims make operational workflows recoverable"
+      ],
+      "team_size": "1 developer",
+      "challenges": [
+        "Moving backend ownership incrementally without breaking a live public site",
+        "Keeping private owner contacts and internal notes out of public and Telegram payloads",
+        "Making imports and scheduled delivery safe to retry"
+      ],
+      "created_at": "2026-07-08T00:53:54.702855+00:00",
+      "sort_order": 5,
+      "updated_at": "2026-10-04T02:38:13.04058+00:00",
+      "description": "A public real-estate platform and private staff workspace for VSTV Agent: property discovery, agent contact, unit inventory, CSV import, and scheduled Telegram publishing for Phnom Penh rentals.",
+      "technologies": [
+        "Next.js 14",
+        "React 18",
+        "TypeScript",
+        "Tailwind CSS",
+        "Drizzle ORM",
+        "Neon PostgreSQL",
+        "Spring Boot",
+        "Telegram"
+      ],
+      "technical_details": "The application uses Next.js 14 App Router, React 18, TypeScript, Tailwind CSS, TanStack Query, Drizzle ORM, and Neon PostgreSQL. Browser code talks to typed API clients; server-only route handlers and services own database access. The migration keeps Spring Boot as the current backend for authentication and staff domains while Next.js serves the unit inventory and import domains. Telegram delivery is scheduled through the application workflow."
+    }
+  ],
+  "experience": [
+    {
+      "id": "74b16131-3fbb-4070-8c44-71db133d8683",
+      "role": "Software Engineer – Backend & AI-Assisted Development",
+      "stack": [
+        "Java",
+        "MyBatis",
+        "Oracle",
+        "SQL",
+        "JavaScript",
+        "jQuery",
+        "HTML/CSS",
+        "REST APIs"
+      ],
+      "period": "October 2025 — Present",
+      "company": "Bizplay",
+      "summary": "Maintaining and developing enterprise financial applications at Bizplay (Webcash Group) for government agencies and corporate clients — Java and MyBatis business logic, Oracle SQL, and the enterprise web interfaces around them.",
+      "location": "Seoul, South Korea",
+      "highlights": [
+        "Implement Java and MyBatis business logic for enterprise financial applications",
+        "Write and analyze SQL queries against Oracle databases",
+        "Develop and maintain enterprise web interfaces, including voucher administration screens built with HTML, CSS, and jQuery",
+        "Analyze technical requirements and system design before implementation",
+        "Use AI coding assistants for code analysis, implementation, troubleshooting, and review preparation, while owning the correctness of each change",
+        "Collaborate with development teams and follow established coding standards in a Korean enterprise environment"
+      ],
+      "sort_order": 0
+    },
+    {
+      "id": "8a835fdd-56ea-45a0-a6e5-abf74ed76529",
+      "role": "Software Engineer",
+      "stack": [
+        "Java 8+",
+        "Spring Boot",
+        "Spring Security",
+        "PostgreSQL",
+        "MyBatis",
+        "Next.js",
+        "TypeScript"
+      ],
+      "period": "January 2024 — October 2025",
+      "company": "KOSIGN [Korea Software Innovation Global Network]",
+      "summary": "Developed B2B financial platforms including billing systems and e-commerce solutions. Built end-to-end features from database design to API implementation.",
+      "location": "Phnom Penh, Cambodia",
+      "highlights": [
+        "Contributed to WeBill365, a B2B billing product with Vietnamese banking integrations",
+        "Designed PostgreSQL database schemas and optimized query performance",
+        "Implemented Spring Security with JWT authentication",
+        "Developed REST APIs with Spring Boot and MyBatis",
+        "Collaborated with Korean development teams on enterprise projects"
+      ],
+      "sort_order": 1
+    }
+  ],
+  "site_content_note": "profile and cv rows are in site_content_before_20261217090000.json"
+}
