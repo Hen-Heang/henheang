@@ -73,7 +73,7 @@ export function ProjectsIndex({ projects, filter }: { projects: Project[]; filte
     ].filter((group) => group.items.length > 0)
 
     return (
-        <div className="py-section pt-16 md:pt-20">
+        <div className="py-section pt-8 sm:pt-16 md:pt-20">
             <Container>
                 <Eyebrow className="mb-4">Projects</Eyebrow>
                 <SectionHeading

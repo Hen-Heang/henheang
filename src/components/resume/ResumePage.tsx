@@ -21,13 +21,15 @@ export const RESUME_PDF_URL = "/Hen_Heang_Resume.pdf"
 // The wrapping <div data-print-root> is what the browser print dialog outputs.
 export function ResumePage({ cv }: { cv: CVData }) {
   return (
-    <div className="min-h-screen bg-white py-8 px-4 print:min-h-0 print:p-0">
+    // pb-28 below lg keeps the last lines clear of the floating assistant button.
+    <div className="min-h-page px-safe bg-white pb-28 pt-[max(1.5rem,env(safe-area-inset-top,0px))] sm:pt-8 lg:pb-8 print:min-h-0 print:p-0">
       {/* Toolbar (hidden when printing) */}
       {/* This page has no site header, so the toolbar carries the way back to
           the portfolio. Download is the primary action: recruiters want a file
           to forward, not a print dialog. */}
-      <div className="max-w-[720px] mx-auto mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <nav aria-label="Resume" className="flex flex-wrap gap-2">
+      {/* Phones: a 2 x 2 grid of full-width buttons instead of a ragged wrap. */}
+      <div className="max-w-[720px] mx-auto mb-6 grid gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 print:hidden">
+        <nav aria-label="Resume" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           <Link href="/" className={paperSecondaryAction}>
             <ArrowLeft size={15} aria-hidden />
             Back to portfolio
@@ -36,7 +38,7 @@ export function ResumePage({ cv }: { cv: CVData }) {
             Modern CV
           </Link>
         </nav>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           <ResumePrintButton />
           <a href={RESUME_PDF_URL} download className={primaryAction}>
             <Download size={15} aria-hidden />
@@ -46,7 +48,7 @@ export function ResumePage({ cv }: { cv: CVData }) {
       </div>
 
       {/* ATS resume document */}
-      <div id="resume-print-root" data-print-root className="max-w-[720px] mx-auto">
+      <div id="resume-print-root" data-print-root className="resume-doc max-w-[720px] mx-auto">
         <ResumeHeader cv={cv} />
 
         <main>

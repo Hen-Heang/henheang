@@ -41,9 +41,9 @@ export function MobileMenu({
     return (
         <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
             <DialogPrimitive.Portal>
-                <DialogPrimitive.Overlay className="fixed inset-0 z-[150] bg-background/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 motion-reduce:animate-none" />
+                <DialogPrimitive.Overlay className="fixed inset-0 z-[150] bg-black/30 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 motion-reduce:animate-none" />
                 <DialogPrimitive.Content
-                    className="fixed inset-y-0 right-0 z-[151] flex w-full max-w-sm flex-col border-l border-border bg-background p-5 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right motion-reduce:animate-none sm:p-6"
+                    className="fixed inset-y-0 right-0 z-[151] flex w-full max-w-sm flex-col overflow-y-auto overscroll-contain border-l border-border bg-background pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] pl-5 pr-[max(1.25rem,env(safe-area-inset-right,0px))] pt-[max(1rem,env(safe-area-inset-top,0px))] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right motion-reduce:animate-none sm:pl-6"
                     aria-describedby={undefined}
                     onCloseAutoFocus={(event) => {
                         event.preventDefault()
@@ -77,7 +77,7 @@ export function MobileMenu({
                                     key={link.label}
                                     href={link.href}
                                     aria-current={active ? "page" : undefined}
-                                    className={`flex items-center gap-3 rounded-lg px-4 py-3 text-lg font-medium transition-colors ${
+                                    className={`flex min-h-12 items-center gap-3 rounded-xl px-4 py-3 text-[1.0625rem] font-medium transition-colors active:bg-surface-hover ${
                                         active
                                             ? "bg-surface-hover text-fg"
                                             : "text-fg-secondary hover:bg-surface-hover hover:text-fg"
@@ -101,13 +101,13 @@ export function MobileMenu({
                                     onOpenChange(false)
                                     onOpenCommandMenu()
                                 }}
-                                className="flex h-11 items-center justify-center gap-2 rounded-lg border border-border text-sm font-medium text-fg-secondary transition-colors hover:border-border-strong hover:text-fg"
+                                className="flex h-12 items-center justify-center gap-2 rounded-xl border border-border text-sm font-medium text-fg-secondary transition-colors hover:border-border-strong hover:text-fg"
                             >
                                 <Command size={14} aria-hidden />
-                                Command menu
+                                Search
                             </button>
                         )}
-                        <div className="flex items-center justify-between rounded-lg border border-border px-4 py-2">
+                        <div className="flex items-center justify-between rounded-xl border border-border px-4 py-2">
                             <span className="text-sm text-fg-secondary">
                                 Theme
                             </span>
@@ -115,7 +115,7 @@ export function MobileMenu({
                         </div>
                         <Link
                             href="/contact"
-                            className="flex h-12 items-center justify-center gap-2 rounded-lg bg-brand text-sm font-medium text-brand-foreground transition-opacity hover:opacity-90"
+                            className="flex h-12 items-center justify-center gap-2 rounded-xl bg-brand text-sm font-medium text-brand-foreground transition-opacity hover:opacity-90"
                         >
                             <MessageCircle size={16} aria-hidden />
                             Contact

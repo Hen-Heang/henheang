@@ -57,7 +57,7 @@ export function CaseStudy({ project, nextProject }: { project: Project; nextProj
 
     return (
         <Container>
-            <div className="py-section pt-12 md:pt-16">
+            <div className="py-section pt-6 sm:pt-12 md:pt-16">
                 <Link
                     href="/projects"
                     className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm text-fg-muted transition-colors hover:text-fg"
@@ -91,7 +91,7 @@ export function CaseStudy({ project, nextProject }: { project: Project; nextProj
                             )}
                         </div>
                     </div>
-                    <StatusBadge status={availability.tone}>{availability.label}</StatusBadge>
+                    <StatusBadge status={availability.tone} className="self-start">{availability.label}</StatusBadge>
                 </div>
 
                 <div className="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">

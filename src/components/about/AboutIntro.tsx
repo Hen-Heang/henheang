@@ -10,7 +10,7 @@ import type { ProfileContentParsed } from "@/src/lib/schemas/content"
 
 export function AboutIntro({ profile }: { profile: ProfileContentParsed }) {
     return (
-        <div className="pb-section pt-16 md:pt-20">
+        <div className="pb-section pt-8 sm:pt-16 md:pt-20">
             <Container>
                 <Eyebrow className="mb-4">About</Eyebrow>
                 <h1 className="max-w-4xl leading-tight text-fg">

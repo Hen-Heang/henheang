@@ -1,9 +1,16 @@
 import type { Config } from "tailwindcss";
 import tailwindcssAnimate from "tailwindcss-animate";
 import tailwindcssTypography from "@tailwindcss/typography";
+import plugin from "tailwindcss/plugin";
 
 const config: Config = {
 	darkMode: ["class"],
+	// hover: utilities only apply on devices that really hover. On iOS a tap
+	// leaves :hover stuck on the tapped element, which made the tab bar's
+	// "More" button look selected after its sheet closed.
+	future: {
+		hoverOnlyWhenSupported: true,
+	},
 	content: [
 		"./pages/**/*.{ts,tsx}",
 		"./components/**/*.{ts,tsx}",
@@ -32,7 +39,7 @@ const config: Config = {
 			// section heading never outranks the person the page is about.
 			fontSize: {
 				display: ["clamp(3rem, 8vw, 6.5rem)", { lineHeight: "0.98", letterSpacing: "-0.055em", fontWeight: "600" }],
-				hero: ["clamp(2.75rem, 7vw, 4.75rem)", { lineHeight: "1", letterSpacing: "-0.045em", fontWeight: "700" }],
+				hero: ["clamp(2.5rem, 7vw, 4.75rem)", { lineHeight: "1", letterSpacing: "-0.045em", fontWeight: "700" }],
 				"display-sm": ["clamp(1.875rem, 3.6vw, 3rem)", { lineHeight: "1.08", letterSpacing: "-0.03em", fontWeight: "600" }],
 			},
 			maxWidth: {
@@ -40,7 +47,7 @@ const config: Config = {
 				reading: "46rem", // ~736px prose width
 			},
 			spacing: {
-				section: "clamp(4rem, 8vw, 8rem)", // 64px mobile → 128px desktop
+				section: "clamp(3rem, 8vw, 8rem)", // 48px mobile → 128px desktop
 			},
 			colors: {
 				background: "hsl(var(--background))",
@@ -163,7 +170,10 @@ const config: Config = {
 			},
 		},
 	},
-	plugins: [tailwindcssAnimate, tailwindcssTypography],
+	plugins: [tailwindcssAnimate, tailwindcssTypography, plugin(({ addVariant }) => {
+		// Phones on their side (e.g. 932 x 430): compact chrome.
+		addVariant("landscape-short", "@media (orientation: landscape) and (max-height: 500px)");
+	})],
 };
 
 export default config;

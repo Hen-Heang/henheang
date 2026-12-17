@@ -13,6 +13,7 @@ import {
     FlaskConical,
     MessageCircle,
     Route,
+    Search,
     Sparkles,
     UserRound,
 } from "lucide-react"
@@ -102,16 +103,18 @@ export function SiteHeader() {
                 trigger on phones, where this header has its own button. */}
             <header
                 data-site-header
-                className={`sticky top-0 z-[100] transition-colors duration-200 ${
+                className={`sticky top-0 z-[100] pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color] duration-200 ${
                     scrolled
-                        ? "border-b border-border bg-background/80 backdrop-blur-md"
+                        ? "glass-surface border-b border-[color:var(--glass-border)]"
                         : "border-b border-transparent bg-transparent"
                 }`}
             >
-                <div className="mx-auto flex h-16 max-w-content items-center justify-between px-4 sm:px-6">
+                {/* 56px on phones (more room to read), 64px from lg. Side
+                    padding clears landscape safe areas. */}
+                <div className="px-safe mx-auto flex h-14 max-w-content items-center justify-between gap-3 lg:h-16">
                     <Link
                         href="/"
-                        className="flex items-center gap-2.5 transition-opacity hover:opacity-85"
+                        className="flex min-h-11 min-w-0 items-center gap-2.5 transition-opacity hover:opacity-85 active:opacity-70"
                         aria-label="Hen Heang — home"
                     >
                         <Image
@@ -120,9 +123,9 @@ export function SiteHeader() {
                             width={38}
                             height={38}
                             priority
-                            className="shadow-xs h-9 w-9 rounded-full object-cover ring-2 ring-border"
+                            className="shadow-xs h-8 w-8 shrink-0 rounded-full object-cover ring-2 ring-border lg:h-9 lg:w-9"
                         />
-                        <span className="text-sm font-bold tracking-tight text-fg">
+                        <span className="truncate text-[0.9375rem] font-bold tracking-tight text-fg lg:text-sm">
                             Hen Heang<span className="text-brand">.</span>
                         </span>
                     </Link>
@@ -167,7 +170,7 @@ export function SiteHeader() {
                         })}
                     </nav>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-0.5 lg:gap-2">
                         <button
                             type="button"
                             onClick={openCommandMenu}
@@ -184,6 +187,14 @@ export function SiteHeader() {
                                 ⌘K
                             </kbd>
                         </button>
+                        <button
+                            type="button"
+                            onClick={openCommandMenu}
+                            aria-label="Search"
+                            className="flex h-11 w-11 items-center justify-center rounded-full text-fg-secondary transition-colors hover:bg-surface-hover hover:text-fg active:bg-surface-hover lg:hidden"
+                        >
+                            <Search size={19} aria-hidden />
+                        </button>
                         {/* Phones get the assistant here instead of a floating
                             button that would sit over page content. */}
                         <button
@@ -194,11 +205,11 @@ export function SiteHeader() {
                                 )
                             }
                             aria-label="Ask about my work"
-                            className="flex h-11 w-11 items-center justify-center rounded-lg text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg lg:hidden"
+                            className="flex h-11 w-11 items-center justify-center rounded-full text-fg-secondary transition-colors hover:bg-surface-hover hover:text-fg active:bg-surface-hover lg:hidden"
                         >
                             <Sparkles size={18} aria-hidden />
                         </button>
-                        <ThemeToggle className="h-11 w-11 rounded-lg lg:h-9 lg:w-9" />
+                        <ThemeToggle className="h-11 w-11 rounded-full active:bg-surface-hover lg:h-9 lg:w-9 lg:rounded-lg" />
                         {/* Outlined, not filled: the page's own primary action
                             is the one filled button in view. */}
                         <Link

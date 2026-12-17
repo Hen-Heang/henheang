@@ -32,7 +32,7 @@ test.describe("Site navigation", () => {
         await page.goto("/")
         // The bottom tab bar's "More" button opens the full navigation menu.
         const trigger = page.getByRole("button", {
-            name: "Open more navigation",
+            name: "More navigation",
         })
         await trigger.click()
         const drawer = page.getByRole("dialog")
@@ -44,6 +44,31 @@ test.describe("Site navigation", () => {
         await page.keyboard.press("Escape")
         await expect(drawer).toBeHidden()
         await expect(trigger).toBeFocused()
+    })
+
+    test("mobile tab bar marks exactly the current section", async ({ page }) => {
+        await page.setViewportSize({ width: 430, height: 932 })
+        const tabs = page.getByRole("navigation", { name: "Mobile navigation" })
+        const current = tabs.locator('[aria-current="page"]')
+        const more = tabs.getByRole("button", { name: "More navigation" })
+
+        for (const [path, label] of [
+            ["/", "Home"],
+            ["/projects", "Work"],
+            ["/projects/axio", "Work"],
+            ["/about", "About"],
+        ] as const) {
+            await page.goto(path)
+            await expect(current).toHaveCount(1)
+            await expect(current).toHaveText(label)
+            // More is a button that opens a sheet, never the current page.
+            await expect(more).not.toHaveAttribute("aria-current", /.+/)
+            await expect(more).not.toHaveAttribute("data-active", /.+/)
+        }
+
+        await page.goto("/journey")
+        await expect(current).toHaveCount(0)
+        await expect(more).toHaveAttribute("data-active", "true")
     })
 })
 

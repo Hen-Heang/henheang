@@ -1,5 +1,5 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import localFont from "next/font/local"
 import { ThemeProvider } from "@/src/components/ThemeProvider"
 import { SiteContentProvider } from "@/src/providers/site-content-provider"
@@ -44,6 +44,20 @@ const jetbrainsMono = localFont({
 // so search results, social cards, and the hero always say the same thing.
 const siteTitle = `${profileData.fullName} | ${positioning.headline}`
 const siteDescription = positioning.metaDescription
+
+// viewport-fit=cover lets the page run under the Dynamic Island, home
+// indicator, and landscape side insets; the header, tab bar, and sheets pad
+// themselves with env(safe-area-inset-*) so nothing ends up beneath them.
+// Zoom stays enabled (no maximumScale / userScalable).
+export const viewport: Viewport = {
+    width: "device-width",
+    initialScale: 1,
+    viewportFit: "cover",
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+        { media: "(prefers-color-scheme: dark)", color: "#070b13" },
+    ],
+}
 
 export const metadata: Metadata = {
     metadataBase: new URL(profileData.portfolioUrl),
