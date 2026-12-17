@@ -19,7 +19,8 @@ describe("positioning consistency", () => {
         expect(current.period).toMatch(/^October 2025 — Present$/)
         expect(cvCurrent?.company).toBe(current.company)
         expect(cvCurrent?.title).toBe(current.role)
-        expect(current.role).toBe(positioning.headline)
+        // The employment title is the plain role; the brand headline is not a job title.
+        expect(current.role).toBe(positioning.title)
     })
 
     it("keeps the previous KOSIGN role and its dates", () => {
@@ -32,6 +33,7 @@ describe("positioning consistency", () => {
         const text = JSON.stringify({ positioning, profileData, cvData, experiences })
         expect(text).not.toContain("Backend / AX Software Engineer")
         expect(text).not.toContain("Backend Developer (Java & Spring Boot)")
+        expect(text).not.toContain("Software Engineer – Backend & AI-Assisted Development")
     })
 
     it("does not position AI tool usage as ML or AI-engineer expertise", () => {
@@ -47,6 +49,23 @@ describe("positioning consistency", () => {
             expect(project?.title.split(" — ")[0]).toBe(item.name)
             expect(item.github).toBe(project?.github)
         }
+    })
+
+    it("derives CV work history from the timeline instead of duplicating it", () => {
+        expect(cvData.experience.map((job) => [job.company, job.title, job.bullets])).toEqual(
+            experiences.map((job) => [job.company, job.role, job.highlights]),
+        )
+    })
+
+    it("labels learning areas separately from demonstrated skills on the CV", () => {
+        const learning = cvData.skills.find((group) => group.category === "Currently Learning")
+        expect(learning?.items).toContain("MCP")
+        const demonstrated = cvData.skills.filter((group) => group !== learning).flatMap((group) => group.items)
+        for (const item of learning?.items ?? []) expect(demonstrated).not.toContain(item)
+    })
+
+    it("keeps the search description within a typical snippet length", () => {
+        expect(positioning.metaDescription.length).toBeLessThanOrEqual(160)
     })
 
     it("records community activity without unconfirmed specifics", () => {

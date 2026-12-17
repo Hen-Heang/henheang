@@ -38,9 +38,11 @@ export const ProjectSchema = z.object({
     github: z.string().url().optional(),
     demo: z.string().optional(),
     featured: z.boolean().optional(),
+    status: z.enum(["Live", "In development", "Experimental", "In transition"]).optional(),
+    liveLabel: z.string().min(1).optional(),
     hidden: z.boolean().optional(),
     previewImage: z.boolean().optional(),
-    category: z.enum(["Backend API", "Full-Stack Application", "Enterprise System", "Frontend Application"]).optional(),
+    category: z.enum(["Backend API", "Full-Stack Application", "Enterprise System", "Frontend Application", "Developer Tool", "Learning Platform"]).optional(),
     ownership: z.enum(["Personal Project", "Team Project", "Professional Work", "Learning Lab"]).optional(),
     engineeringFocus: z.array(z.string()).optional(),
     confidential: z.boolean().optional(),
@@ -123,6 +125,7 @@ export const ProfileContentSchema = z.object({
     koreanName: z.string().optional(),
     title: z.string().min(1),
     company: z.string().optional(),
+    nationality: z.string().optional(),
     location: z.string().min(1),
     locationEmoji: z.string().optional(),
     email: z.string().email(),
@@ -200,6 +203,9 @@ export const CvContentSchema = z.object({
     education: z.array(CvEducationSchema),
     skills: z.array(SkillCategorySchema.extend({ items: z.array(z.string()) })),
     projects: z.array(CvProjectSchema),
+    // Optional so older admin-managed CV rows without these sections still parse.
+    certifications: z.array(z.object({ name: z.string().min(1), issuer: z.string().min(1), year: z.string() })).optional(),
+    volunteering: z.array(z.object({ role: z.string().min(1), title: z.string().min(1), audience: z.string(), location: z.string() })).optional(),
     // Text-based proficiency only — no percentages/progress bars on recruiter-facing pages.
     languages: z.array(z.object({ name: z.string(), level: z.string() })),
 })

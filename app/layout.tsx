@@ -11,6 +11,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { profileData } from "@/data/profile"
 import { getSiteContent } from "@/src/lib/db/portfolio"
 import { positioning } from "@/src/lib/content/positioning"
+import { siteGraphJsonLd, toJsonLdScript } from "@/src/lib/content/structured-data"
 import "./globals.css"
 
 // Re-render at most once a minute so admin edits show up without a redeploy.
@@ -42,7 +43,7 @@ const jetbrainsMono = localFont({
 // Title and description are code-owned positioning (src/lib/content/positioning.ts)
 // so search results, social cards, and the hero always say the same thing.
 const siteTitle = `${profileData.fullName} | ${positioning.headline}`
-const siteDescription = `${positioning.description} Based in ${profileData.location}.`
+const siteDescription = positioning.metaDescription
 
 export const metadata: Metadata = {
     metadataBase: new URL(profileData.portfolioUrl),
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
     },
     description: siteDescription,
     keywords: profileData.knowsAbout.concat([
-        positioning.title, "Backend Engineer", profileData.fullName, profileData.location, profileData.company, "Portfolio",
+        positioning.title, "Backend Engineer", "Cambodian Software Engineer", profileData.fullName, profileData.location, profileData.company, "Engineering Lab", "Portfolio",
     ]),
     authors: [{ name: profileData.fullName, url: profileData.portfolioUrl }],
     alternates: {
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
         type: "website",
         locale: "en_US",
         url: profileData.portfolioUrl,
-        siteName: `${profileData.fullName} — Portfolio`,
+        siteName: profileData.fullName,
         title: siteTitle,
         description: siteDescription,
     },
@@ -87,30 +88,6 @@ export const metadata: Metadata = {
     },
 }
 
-const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: profileData.fullName,
-    url: profileData.portfolioUrl,
-    jobTitle: positioning.title,
-    description: positioning.description,
-    worksFor: { "@type": "Organization", name: profileData.company },
-    address: { "@type": "PostalAddress", addressLocality: "Seoul", addressCountry: "KR" },
-    email: profileData.email,
-    sameAs: [
-        profileData.socialLinks.github,
-        profileData.socialLinks.linkedin,
-        profileData.socialLinks.facebook,
-        profileData.socialLinks.instagram,
-    ].filter(Boolean),
-    knowsAbout: profileData.knowsAbout,
-    subjectOf: {
-        "@type": "WebPage",
-        name: "Resume",
-        url: profileData.cvUrl,
-    },
-}
-
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
     const [profile, cv] = await Promise.all([
         getSiteContent("profile"),
@@ -122,7 +99,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans`}>
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+                dangerouslySetInnerHTML={{ __html: toJsonLdScript(siteGraphJsonLd) }}
             />
             <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
                 <MotionProvider>

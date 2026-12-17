@@ -4,23 +4,12 @@ import { PageLayout } from "@/src/components/layout/PageLayout"
 import { ProjectsIndex } from "@/src/components/projects/ProjectsIndex"
 import type { ProjectFilter } from "@/src/components/projects/ProjectFilterBar"
 import { ContactCTASection } from "@/src/components/home/ContactCTASection"
-import { profileData } from "@/data/profile"
+import { pageMetadata } from "@/src/lib/content/page-metadata"
 
 const title = "Projects"
-const description = "Everything I've built — personal projects and enterprise work."
+const description = "Backend APIs, developer tools, and full-stack applications by Hen Heang, with case studies covering architecture, data models, and trade-offs."
 
-export const metadata: Metadata = {
-    title,
-    description,
-    alternates: {
-        canonical: `${profileData.portfolioUrl}/projects`,
-    },
-    openGraph: {
-        title,
-        description,
-        url: `${profileData.portfolioUrl}/projects`,
-    },
-}
+export const metadata: Metadata = pageMetadata({ title, description, path: "/projects" })
 
 // Re-render at most once a minute so admin edits show up without a redeploy
 export const revalidate = 60

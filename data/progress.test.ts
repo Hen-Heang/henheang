@@ -18,12 +18,14 @@ describe("current portfolio progress", () => {
         }
     })
 
-    // Luyra was merged into H-Space as its Finance area, so it is no longer
-    // listed as a separate active project.
+    // Luyra was split back out of H-Space in December 2026, so it is listed
+    // on its own again; AuthHub's work has moved on and is no longer active.
     it("shows the active projects requested for the journey", () => {
         expect(activeProjects.map((project) => project.name)).toEqual([
+            "Axio",
+            "Engineering Lab",
+            "Luyra",
             "H-Space",
-            "AuthHub",
             "Developer Portfolio",
         ])
     })

@@ -11,7 +11,9 @@ import { ProjectCard } from "@/src/components/projects/ProjectCard"
 import { ProjectFeature } from "@/src/components/system/ProjectFeature"
 import type { Project } from "@/src/lib/types"
 
-const MAX_FEATURED = 1
+// The first featured project gets the large editorial panel; other featured
+// projects follow as a "Featured projects" grid, then everything else.
+const MAX_FLAGSHIP = 1
 
 // Prefer curated categories; use technology inference only for older rows
 // that do not have a project category.
@@ -57,12 +59,18 @@ export function ProjectsIndex({ projects, filter }: { projects: Project[]; filte
     }
 
     const filtered = projects.filter((p) => matchesFilter(p, filter))
-    // Strongest projects (real `featured` flag, in curated data order) get a
-    // large editorial treatment; everything else — including any unfeatured
-    // remainder of the current filter — fills the grid below. A project
-    // never appears in both, and both respect the active filter.
-    const featured = filtered.filter((p) => p.featured).slice(0, MAX_FEATURED)
-    const remaining = filtered.filter((p) => !featured.some((f) => f.slug === p.slug))
+    // Featured projects (real `featured` flag, in curated data order) come
+    // first: one large editorial panel, then the rest of the featured set as
+    // cards. Unfeatured projects follow under their own heading. A project
+    // appears once, and every group respects the active filter.
+    const featuredAll = filtered.filter((p) => p.featured)
+    const flagship = featuredAll.slice(0, MAX_FLAGSHIP)
+    const featuredRest = featuredAll.slice(MAX_FLAGSHIP)
+    const others = filtered.filter((p) => !p.featured)
+    const groups = [
+        { id: "featured", title: "Featured projects", items: featuredRest },
+        { id: "other", title: "Other projects", items: others },
+    ].filter((group) => group.items.length > 0)
 
     return (
         <div className="py-section pt-16 md:pt-20">
@@ -76,7 +84,7 @@ export function ProjectsIndex({ projects, filter }: { projects: Project[]; filte
                     Selected engineering work
                 </SectionHeading>
                 <p className="mt-4 max-w-2xl text-lg leading-relaxed text-fg-secondary">
-                    Start with the strongest backend case study, then scan the rest by stack, role, and engineering focus.
+                    Start with the strongest backend case study, then the featured developer tools and learning platform, then everything else by stack, role, and engineering focus.
                 </p>
 
                 <div className="mt-10">
@@ -97,24 +105,26 @@ export function ProjectsIndex({ projects, filter }: { projects: Project[]; filte
                     </div>
                 ) : (
                     <>
-                        {featured.length > 0 && (
-                            <section className="mt-10">
-                                {featured.map((project, i) => (
+                        {flagship.length > 0 && (
+                            <section className="mt-10" aria-label="Flagship project">
+                                {flagship.map((project, i) => (
                                     <ProjectFeature key={project.slug} project={project} reverse={i % 2 === 1} />
                                 ))}
                             </section>
                         )}
 
-                        {remaining.length > 0 && (
-                            <div className={featured.length > 0 ? "mt-14 sm:mt-16" : "mt-10"}>
-                                {featured.length > 0 && (
-                                    <h2 className="mb-6 text-lg font-semibold tracking-tight text-fg">
-                                        All projects
-                                    </h2>
-                                )}
+                        {groups.map((group, groupIndex) => (
+                            <section
+                                key={group.id}
+                                aria-labelledby={`projects-${group.id}`}
+                                className={flagship.length > 0 || groupIndex > 0 ? "mt-14 sm:mt-16" : "mt-10"}
+                            >
+                                <h2 id={`projects-${group.id}`} className="mb-6 text-lg font-semibold tracking-tight text-fg">
+                                    {group.title}
+                                </h2>
                                 <motion.div layout className="grid gap-6 sm:grid-cols-1 lg:grid-cols-2">
                                     <AnimatePresence initial={false} mode="popLayout">
-                                        {remaining.map((project) => (
+                                        {group.items.map((project) => (
                                             <motion.div
                                                 layout
                                                 key={project.slug}
@@ -129,8 +139,8 @@ export function ProjectsIndex({ projects, filter }: { projects: Project[]; filte
                                         ))}
                                     </AnimatePresence>
                                 </motion.div>
-                            </div>
-                        )}
+                            </section>
+                        ))}
                     </>
                 )}
             </Container>

@@ -1,6 +1,6 @@
 # Hen Heang — Developer Portfolio
 
-Backend-focused portfolio for [Hen Heang](https://henheang.site), a Java and Spring Boot developer based in Seoul. The site presents professional experience, engineering case studies, an open backend learning lab, recruiter-friendly resume views, and a retrieval-grounded AI assistant.
+Portfolio for [Hen Heang](https://henheang.site), a Cambodian software engineer in Seoul working on backend systems, digital payments, and AI-assisted engineering. The site presents professional experience, engineering case studies, recruiter-friendly resume views, and a retrieval-grounded AI assistant, and links to the [Engineering Lab](https://lab.henheang.site).
 
 [Live site](https://henheang.site) · [Resume](https://henheang.site/resume) · [LinkedIn](https://www.linkedin.com/in/hen-heang) · [GitHub](https://github.com/Hen-Heang)
 
@@ -18,8 +18,7 @@ Backend-focused portfolio for [Hen Heang](https://henheang.site), a Java and Spr
 | `/`                | Recruiter-focused overview and selected backend work       |
 | `/projects`        | Filterable project index                                   |
 | `/projects/[slug]` | Full engineering case studies                              |
-| `/lab`             | Engineering Lab overview, library, and progress            |
-| `/lab/backend`     | Java and Spring Boot curriculum                            |
+| `/lab/*`           | Permanent redirects to the Engineering Lab docs site       |
 | `/about`           | Experience, education, and background                      |
 | `/journey`         | Current engineering growth and milestones                  |
 | `/resume`          | Primary recruiter-friendly resume with Print / Save as PDF |
@@ -29,9 +28,16 @@ Backend-focused portfolio for [Hen Heang](https://henheang.site), a Java and Spr
 
 ## Featured work
 
+Featured (homepage and `/projects`):
+
 - **H-Phsar:** Spring Boot and MyBatis B2B marketplace API with Spring Security, JWT, PostgreSQL, order workflows, and real-time notifications.
+- **Engineering Lab:** public software engineering guide in English and Khmer at [lab.henheang.site](https://lab.henheang.site), from computer foundations to production engineering.
+- **Axio:** experimental, local-only workspace for AI-assisted development, built on AX Engineering Harness.
 - **AuthHub:** reusable Spring Security service with token revocation, MFA, RBAC, audit logging, Flyway, and PostgreSQL.
-- **H-Space:** personal software ecosystem on Next.js 16 and React 19. Hengo Learning (Korean for engineers and international professionals in Korea) uses Supabase RLS, spaced repetition, AI voice coaching, and authenticated Vercel AI SDK/OpenAI routes. Finance, merged in from the former standalone Luyra app, runs budgets, savings, reviews, and scheduled Telegram/email alerts through server-only routes over Neon Postgres.
+
+Other projects: **H-Space** (productivity and Korean-learning hub; its Finance area is read-only while finance moves back to Luyra), **Luyra** (personal finance app, being restarted as a standalone app), and **VSTV Agent** (real-estate platform and operations console).
+
+Project status comes from the optional `status` field in `data/projects.ts`; leave it unset until it has been confirmed.
 
 ## Technology
 

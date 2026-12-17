@@ -76,15 +76,16 @@ export const progressItems: ProgressItem[] = [
             "Learning how context, instructions, tools, agents, MCP, guardrails, quality gates, evaluations, observability, and handoff can make AI-assisted development more reliable.",
         status: "Learning",
         statusLabel: "Actively Exploring",
-        currentFocus: "AX Engineering Harness contracts, CLI workflows, and controlled quality gates",
+        currentFocus: "Axio: task-centered AI sessions with results accepted only on recorded quality-gate evidence",
         technologies: ["Claude Code", "Codex", "Agent Harness", "MCP", "Evals"],
-        updatedAt: "2026-11-20",
+        updatedAt: "2026-12-17",
         milestones: [
             { label: "Structured planning and implementation prompts", state: "completed" },
             { label: "AI-supported documentation and code review", state: "completed" },
             { label: "Test-first verification loops for full-stack changes", state: "completed" },
             { label: "Version-controlled AX curriculum and concept map", state: "completed" },
-            { label: "Harness CLI, validation contracts, and controlled quality gates", state: "current" },
+            { label: "Harness CLI, validation contracts, and controlled quality gates", state: "completed" },
+            { label: "Axio workspace: task sessions, prompt library, and quality-gate evidence", state: "current" },
             { label: "Project instructions, skills, and read-only MCP tool labs", state: "planned" },
             { label: "Evaluation, observability, and handoff practice", state: "planned" },
         ],
@@ -117,22 +118,40 @@ export const progressItems: ProgressItem[] = [
 // it didn't match.
 export const activeProjects: ActiveProject[] = [
     {
+        id: "axio",
+        name: "Axio",
+        description:
+            "An experimental, local-only workspace for AI-assisted development, built on AX Engineering Harness.",
+        status: "Experimental",
+        href: "/projects/axio",
+        technologies: ["TypeScript", "Next.js", "Claude Code", "JSON Schema"],
+    },
+    {
+        id: "engineering-lab",
+        name: "Engineering Lab",
+        description:
+            "A software engineering guide in English and Khmer, from computer foundations to production engineering.",
+        status: "Publishing",
+        href: "/projects/engineering-lab",
+        technologies: ["VitePress", "Java", "SQL", "PostgreSQL"],
+    },
+    {
+        id: "luyra",
+        name: "Luyra",
+        description:
+            "My personal finance app, being restarted as a standalone app after a short period inside H-Space.",
+        status: "In transition",
+        href: "/projects/luyra",
+        technologies: ["Next.js", "Supabase Auth", "PostgreSQL"],
+    },
+    {
         id: "hengo",
         name: "H-Space",
         description:
-            "My personal application hub for learning, finance, productivity, and engineering — Hengo Learning plus the Luyra finance workspace, now merged in as Finance.",
-        status: "Building",
+            "My personal hub for productivity and Korean learning. Its Finance area is read-only while finance moves back to Luyra.",
+        status: "Maintaining",
         href: "/projects/hengo",
-        technologies: ["Next.js", "Supabase", "Neon", "OpenAI", "Vercel AI SDK"],
-    },
-    {
-        id: "authhub",
-        name: "AuthHub",
-        description:
-            "A reusable Spring Boot authentication and authorization service.",
-        status: "In Development",
-        href: "/projects/authhub",
-        technologies: ["Java", "Spring Security", "PostgreSQL"],
+        technologies: ["Next.js", "Supabase", "OpenAI", "Vercel AI SDK"],
     },
     {
         id: "portfolio",

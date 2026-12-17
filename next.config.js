@@ -51,10 +51,10 @@ const nextConfig = {
             // Dev Notes (Enterprise Learning Hub) removed from the portfolio
             { source: '/projects/enterprise-learning-hub---korea-standard-stack', destination: '/projects', permanent: true },
             { source: '/projects/enterprise-learning-hub', destination: '/projects', permanent: true },
-            // Money Flow was rebuilt as Luyra, which was then merged into H-Space as its Finance area
-            { source: '/projects/money-flow---precision-finance-engine', destination: '/projects/hengo', permanent: true },
-            { source: '/projects/money-flow', destination: '/projects/hengo', permanent: true },
-            { source: '/projects/luyra', destination: '/projects/hengo', permanent: true },
+            // Money Flow was rebuilt as Luyra. (Luyra was briefly merged into H-Space, then restarted
+            // as a standalone app in December 2026, so /projects/luyra is a real case study again.)
+            { source: '/projects/money-flow---precision-finance-engine', destination: '/projects/luyra', permanent: false },
+            { source: '/projects/money-flow', destination: '/projects/luyra', permanent: false },
             // Dev Lab was replaced by the shipped VSTV Agent project
             { source: '/projects/dev-lab', destination: '/projects/vstv-agent', permanent: true },
             // WeBill365 removed from the portfolio — send old URLs to the projects list

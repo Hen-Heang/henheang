@@ -11,7 +11,7 @@ const BASE_URL = profileData.portfolioUrl
  * A fixed date, not `new Date()` — the bug being fixed here is every route
  * reporting itself as modified on every single request/build.
  */
-const STABLE_LAST_MODIFIED = new Date("2026-07-16")
+const STABLE_LAST_MODIFIED = new Date("2026-12-17")
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const [projects, articles] = await Promise.all([getProjects(), getAIArticles()])

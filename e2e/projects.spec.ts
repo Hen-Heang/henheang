@@ -6,7 +6,8 @@ test.describe("Projects index", () => {
         await page.goto("/projects")
         // Featured panels sit directly under the page h1, so they are h2s.
         await expect(page.getByRole("heading", { name: /H-Phsar/, level: 2 })).toBeVisible()
-        await expect(page.getByText("All projects", { exact: true })).toBeVisible()
+        await expect(page.getByRole("heading", { name: "Featured projects", level: 2 })).toBeVisible()
+        await expect(page.getByRole("heading", { name: "Other projects", level: 2 })).toBeVisible()
         await expect(page.getByRole("link", { name: "View case study", exact: false }).first()).toBeVisible()
     })
 
@@ -67,14 +68,14 @@ test.describe("Projects index", () => {
     test("grid card CTA is visible without hover and github/live links are separate from the card link", async ({ page }) => {
         await page.setViewportSize({ width: 1440, height: 1200 })
         await page.goto("/projects")
-        // VSTV Agent is in the "All projects" grid, not the featured section.
+        // VSTV Agent is in the "Other projects" grid, not the featured section.
         const card = page.locator("a.static-link", { hasText: "VSTV Agent" }).locator("xpath=../..")
         const cta = card.getByText("View case study", { exact: true })
         // Not hovering — the CTA must already be in the accessibility tree and rendered (opacity/visibility default state).
         await expect(cta).toBeVisible()
 
-        // VSTV source is private; the case study and public demo stay linked.
+        // VSTV source is private; the case study and public site stay linked.
         await expect(card.getByRole("link", { name: /GitHub/ })).toHaveCount(0)
-        await expect(card.getByRole("link", { name: /Live demo/ })).toBeVisible()
+        await expect(card.getByRole("link", { name: /Visit site/ })).toBeVisible()
     })
 })

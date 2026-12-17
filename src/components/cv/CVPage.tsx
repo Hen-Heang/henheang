@@ -9,6 +9,7 @@ import { CVEducation } from "./CVEducation"
 import { CVSkills } from "./CVSkills"
 import { CVProjects } from "./CVProjects"
 import { CVLanguages } from "./CVLanguages"
+import { CVCertifications } from "./CVCertifications"
 import { CVDownloadButton } from "./CVDownloadButton"
 import type { CVData } from "@/data/cv-data"
 
@@ -73,6 +74,7 @@ export function CVPage({ cv }: { cv: CVData }) {
               <div className="lg:sticky lg:top-8 print:static space-y-10 print:space-y-8">
                 <CVSkills cv={cv} />
                 <CVEducation cv={cv} />
+                <CVCertifications cv={cv} />
                 <CVLanguages cv={cv} />
               </div>
             </div>

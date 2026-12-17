@@ -10,6 +10,7 @@ import { CaseStudyTOC, type TocItem } from "@/src/components/projects/CaseStudyT
 import { ScreenshotGallery } from "@/src/components/projects/ScreenshotGallery"
 import { cn } from "@/src/lib/utils/utils"
 import { primaryAction, secondaryAction } from "@/src/components/system/actionStyles"
+import { getLiveLinkLabel, getProjectAvailability, hasLiveLink } from "@/src/lib/utils/project-status"
 import type { Project } from "@/src/lib/types"
 
 type AdjacentProject = Pick<Project, "slug" | "title"> | null
@@ -32,7 +33,8 @@ function Block({ id, title, children }: { id: string; title: string; children: R
 }
 
 export function CaseStudy({ project, nextProject }: { project: Project; nextProject?: AdjacentProject }) {
-    const isLive = Boolean(project.demo && project.demo !== "#")
+    const isLive = hasLiveLink(project)
+    const availability = getProjectAvailability(project)
     const verification = project.confidential ? undefined : project.verification
     const hasBackendEvidence = Boolean(project.dataModel?.length || project.apiEndpoints?.length || verification)
     const decisionCount = Math.min(
@@ -89,7 +91,7 @@ export function CaseStudy({ project, nextProject }: { project: Project; nextProj
                             )}
                         </div>
                     </div>
-                    {isLive ? <StatusBadge status="live" pulse>Live</StatusBadge> : <StatusBadge status="archived">Source available</StatusBadge>}
+                    <StatusBadge status={availability.tone}>{availability.label}</StatusBadge>
                 </div>
 
                 <div className="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
@@ -110,7 +112,7 @@ export function CaseStudy({ project, nextProject }: { project: Project; nextProj
                             rel="noopener noreferrer"
                             className={primaryAction}
                         >
-                            Live Demo
+                            {getLiveLinkLabel(project)}
                         </a>
                     )}
                 </div>
@@ -139,7 +141,7 @@ export function CaseStudy({ project, nextProject }: { project: Project; nextProj
                 >
                     <Image
                         src={project.image || "/image/placeholder_image.png"}
-                        alt={project.title}
+                        alt={`${project.title.split(" — ")[0]} — project preview`}
                         fill
                         priority
                         className={project.imageFit === "contain" ? "object-contain" : "object-cover"}

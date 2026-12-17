@@ -10,6 +10,7 @@ import {
 } from "@/src/components/system/actionStyles"
 import { positioning } from "@/src/lib/content/positioning"
 import { cn } from "@/src/lib/utils/utils"
+import { hasLiveLink } from "@/src/lib/utils/project-status"
 import type { Project } from "@/src/lib/types"
 import type { ProfileContentParsed } from "@/src/lib/schemas/content"
 
@@ -30,15 +31,13 @@ export function Hero({
 }) {
     const authhub = projects.find((p) => p.slug === "authhub")
     const visibleProjects = projects.filter((p) => !p.hidden)
-    const liveCount = visibleProjects.filter(
-        (p) => p.demo && p.demo !== "#",
-    ).length
+    const liveCount = visibleProjects.filter(hasLiveLink).length
     // Every stat is countable from the projects list, so a reviewer can
     // verify it by scrolling down — no unverifiable "100%" claims.
     const stats = [
         { value: profile.yearsExperience, label: "Years Exp" },
         { value: String(visibleProjects.length), label: "Projects" },
-        { value: String(liveCount), label: "Live Products" },
+        { value: String(liveCount), label: "Live Sites" },
     ]
 
     return (
@@ -111,7 +110,7 @@ export function Hero({
                                         "w-full sm:w-auto",
                                     )}
                                 >
-                                    View Backend Work
+                                    View Selected Work
                                 </Link>
                                 <Link
                                     href="/resume"
